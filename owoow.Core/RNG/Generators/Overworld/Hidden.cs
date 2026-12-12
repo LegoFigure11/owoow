@@ -147,7 +147,7 @@ public class Hidden
                     step++;
                 }
 
-                if (MaxStep is not 0 && step > MaxStep) continue;
+                if (FiltersEnabled && MaxStep is not 0 && step > MaxStep) continue;
 
                 if (AbilityType == AbilityType.CuteCharm && Lead + 1 <= 66)
                 {
