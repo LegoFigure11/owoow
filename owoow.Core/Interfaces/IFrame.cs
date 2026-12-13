@@ -206,4 +206,24 @@ namespace owoow.Core.Interfaces
         public string Seed0    { get; set; } = string.Empty;
         public string Seed1    { get; set; } = string.Empty;
     }
+
+    public class TreeFrame : IBasicFrame, IRetailFrame
+    {
+        public string Advances { get; set; } = string.Empty;
+        public string Jump     { get; set; } = string.Empty;
+        public char Animation  { get; set; } = ' ';
+
+        public int Shakes      { get; set; } = 0;
+        public int Item1       { get; set; } = 0;
+        public int Item2       { get; set; } = 0;
+        public int Item3       { get; set; } = 0;
+        public int Item4       { get; set; } = 0;
+        public int Item5       { get; set; } = 0;
+        public int Item6       { get; set; } = 0;
+        public int Item7       { get; set; } = 0;
+        public int Item8       { get; set; } = 0;
+
+        public string Seed0    { get; set; } = string.Empty;
+        public string Seed1    { get; set; } = string.Empty;
+    }
 }

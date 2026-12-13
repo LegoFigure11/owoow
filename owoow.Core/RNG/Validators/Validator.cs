@@ -1,4 +1,5 @@
 using owoow.Core.Enums;
+using owoow.Core.RNG.Generators.Item;
 using PKHeX.Core;
 
 namespace owoow.Core.RNG.Validators
@@ -72,5 +73,16 @@ namespace owoow.Core.RNG.Validators
             SuccessType.No => !success,
             _ => true,
         };
+
+        public static bool CheckTreeItem(ITreeConfig cfg, int[] items)
+        {
+            for (var i = 0; i < items.Length; i++)
+            {
+                var tgt = cfg.TreeItems[i];
+                var got = items[i];
+                if (tgt.Active && got < tgt.Target) return false;
+            }
+            return true;
+        }
     }
 }

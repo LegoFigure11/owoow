@@ -288,6 +288,7 @@ namespace owoow.WinForms
             TSMI_DiggingPa = new ToolStripMenuItem();
             TMSI_SkillBro = new ToolStripMenuItem();
             TSMI_WailordRespawn = new ToolStripMenuItem();
+            TSMI_TreeItem = new ToolStripMenuItem();
             TSMI_XoroshiroTools = new ToolStripMenuItem();
             TSMI_VideoFeed = new ToolStripMenuItem();
             GB_SeedControlsContainer.SuspendLayout();
@@ -3113,7 +3114,7 @@ namespace owoow.WinForms
             // MS_SubWindows
             // 
             MS_SubWindows.BackColor = SystemColors.ButtonFace;
-            MS_SubWindows.Items.AddRange(new ToolStripItem[] { TSMI_Profiles, TSMI_EncounterLookup, TSMI_SpreadFinder, TSMI_LotoID, TSMI_Cramomatic, TSMI_WattTrader, TSMI_DiggingPa, TMSI_SkillBro, TSMI_WailordRespawn, TSMI_XoroshiroTools, TSMI_VideoFeed });
+            MS_SubWindows.Items.AddRange(new ToolStripItem[] { TSMI_Profiles, TSMI_EncounterLookup, TSMI_SpreadFinder, TSMI_LotoID, TSMI_Cramomatic, TSMI_WattTrader, TSMI_DiggingPa, TMSI_SkillBro, TSMI_WailordRespawn, TSMI_TreeItem, TSMI_XoroshiroTools, TSMI_VideoFeed });
             MS_SubWindows.Location = new Point(0, 0);
             MS_SubWindows.Name = "MS_SubWindows";
             MS_SubWindows.Size = new Size(1278, 24);
@@ -3181,6 +3182,13 @@ namespace owoow.WinForms
             TSMI_WailordRespawn.Size = new Size(110, 20);
             TSMI_WailordRespawn.Text = "Wailord Respawn";
             TSMI_WailordRespawn.Click += TSMI_WailordRespawn_Click;
+            // 
+            // TSMI_TreeItem
+            // 
+            TSMI_TreeItem.Name = "TSMI_TreeItem";
+            TSMI_TreeItem.Size = new Size(72, 20);
+            TSMI_TreeItem.Text = "Tree Items";
+            TSMI_TreeItem.Click += TSMI_TreeItem_Click;
             // 
             // TSMI_XoroshiroTools
             // 
@@ -3534,5 +3542,6 @@ namespace owoow.WinForms
         public ComboBox CB_DexRec1;
         private ToolStripMenuItem TSMI_VideoFeed;
         internal Button B_ReadEncounter;
+        private ToolStripMenuItem TSMI_TreeItem;
     }
 }

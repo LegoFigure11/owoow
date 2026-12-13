@@ -1653,6 +1653,7 @@ public partial class MainWindow : Form
             if (WailordRespawnFormOpen) WailordRespawnForm!.SetSeeds(s0, s1);
             if (WattTraderFormOpen)     WattTraderForm    !.SetSeeds(s0, s1);
             if (SkillBroFormOpen)       SkillBroForm      !.SetSeeds(s0, s1);
+            if (TreeItemFormOpen)       TreeItemForm      !.SetSeeds(s0, s1);
 
             reset = true;
         }
@@ -2152,6 +2153,7 @@ public partial class MainWindow : Form
         if (WailordRespawnFormOpen) WailordRespawnForm!.SetMenuClose(c);
         if (WattTraderFormOpen)     WattTraderForm    !.SetMenuClose(c);
         if (SkillBroFormOpen)       SkillBroForm      !.SetMenuClose(c);
+        if (TreeItemFormOpen)       TreeItemForm      !.SetMenuClose(c);
     }
 
     private void CB_MenuCloseDirection_CheckedChanged(object sender, EventArgs e)
@@ -2165,6 +2167,7 @@ public partial class MainWindow : Form
         if (WailordRespawnFormOpen) WailordRespawnForm!.SetMenuCloseDirection(c);
         if (WattTraderFormOpen)     WattTraderForm    !.SetMenuCloseDirection(c);
         if (SkillBroFormOpen)       SkillBroForm      !.SetMenuCloseDirection(c);
+        if (TreeItemFormOpen)       TreeItemForm      !.SetMenuCloseDirection(c);
     }
 
     public void SetMenuClose(bool check)
@@ -2819,6 +2822,22 @@ public partial class MainWindow : Form
         else
         {
             WailordRespawnForm?.Focus();
+        }
+    }
+
+    public bool TreeItemFormOpen = false;
+    TreeItem? TreeItemForm;
+    private void TSMI_TreeItem_Click(object sender, EventArgs e)
+    {
+        if (!TreeItemFormOpen)
+        {
+            TreeItemFormOpen = true;
+            TreeItemForm = new TreeItem(this, (EncounterType)TC_EncounterType.SelectedIndex);
+            TreeItemForm.Show();
+        }
+        else
+        {
+            TreeItemForm?.Focus();
         }
     }
 

@@ -1,9 +1,10 @@
 using owoow.Core.Enums;
 using PKHeX.Core;
+using owoow.Core.RNG.Generators.Item;
 
 namespace owoow.Core.RNG;
 
-public class GeneratorConfig
+public class GeneratorConfig : ITreeConfig
 {
     public string TargetSpecies { get; set; } = string.Empty;
 
@@ -108,6 +109,8 @@ public class GeneratorConfig
 
     public byte[] SkillBroItemsMin { get; set; } = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
     public int SkillBroItemsMinCount { get; set; } = 0;
+
+    public TreeItemEntry[] TreeItems { get; set; } = [new(), new(), new(), new(), new(), new(), new(), new()];
 
     public bool FiltersEnabled { get; set; } = false;
 
