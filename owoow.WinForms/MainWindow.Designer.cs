@@ -483,6 +483,7 @@ namespace owoow.WinForms
             CBCB_Filter_Mark.Name = "CBCB_Filter_Mark";
             CBCB_Filter_Mark.Size = new Size(142, 24);
             CBCB_Filter_Mark.TabIndex = 48;
+            CBCB_Filter_Mark.CheckItems.AddRange(new object[] { "No Mark", "Uncommon", "Time", "Weather", "Fishing", "Rare", "Rowdy", "Absent-Minded", "Jittery", "Excited", "Charismatic", "Calmness", "Intense", "Zoned-Out", "Joyful", "Angry", "Smiley", "Teary", "Upbeat", "Peeved", "Intellectual", "Ferocious", "Crafty", "Scowling", "Kindly", "Flustered", "Pumped-Up", "Zero Energy", "Prideful", "Unsure", "Humble", "Thorny", "Vigor", "Slump" });
             // 
             // CB_RareEC
             // 

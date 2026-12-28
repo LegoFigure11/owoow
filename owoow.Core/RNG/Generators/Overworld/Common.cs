@@ -57,7 +57,7 @@ public static class Common
             if (time == 0) return RibbonIndex.MarkLunchtime;
             if (fishing == 0 && isFishing) return RibbonIndex.MarkFishing;
         }
-        return RibbonIndex.MAX_COUNT;
+        return RibbonIndex.MAX_COUNT; // None
     }
 
     public static bool GenerateIsAura(ref Xoroshiro128Plus rng, uint thresh)

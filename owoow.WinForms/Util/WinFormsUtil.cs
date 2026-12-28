@@ -1,3 +1,5 @@
+using owoow.WinForms.Controls;
+
 namespace owoow.WinForms;
 
 public static class WinFormsUtil
@@ -17,6 +19,9 @@ public static class WinFormsUtil
 
     internal static int GetSelectedIndex(this ComboBox cb) =>
         cb.InvokeRequired ? cb.Invoke(() => cb.SelectedIndex) : cb.SelectedIndex;
+
+    internal static IEnumerable<object> GetCheckedItems(this CheckBoxComboBox cbcb) =>
+        cbcb.InvokeRequired ? cbcb.Invoke(() => cbcb.CheckedItems) : cbcb.CheckedItems;
 
     internal static TabPage? GetSelectedTab(this TabControl tc) => tc.InvokeRequired ? tc.Invoke(() => tc.SelectedTab) : tc.SelectedTab;
 

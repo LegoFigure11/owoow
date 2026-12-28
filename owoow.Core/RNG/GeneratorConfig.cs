@@ -11,7 +11,7 @@ public class GeneratorConfig : ITreeConfig
     public AuraType TargetAura { get; set; } = AuraType.Any;
     public Nature TargetNature { get; set; } = Nature.Random;
     public ShinyType TargetShiny { get; set; } = ShinyType.Any;
-    public RibbonIndex TargetMark { get; set; } = RibbonIndex.MAX_COUNT + 1;
+    public HashSet<RibbonIndex> TargetMark { get; set; } = [RibbonIndex.MAX_COUNT + 1];
     public ScaleType TargetScale { get; set; } = ScaleType.Any;
 
     public uint[] TargetMinIVs { get; set; } = [0, 0, 0, 0, 0, 0];
