@@ -122,6 +122,11 @@ public partial class MainWindow : Form
         CB_PlayTone.Checked = Config.PlayTone;
         CB_FocusWindow.Checked = Config.FocusWindow;
 
+        foreach (var preset in Config.CustomMarkFilterPresets)
+        {
+            CBCB_Filter_Mark.AddPreset(preset.Key, preset.Value);
+        }
+
         SetControlText("0", TB_Seed0, TB_Seed1);
         SetControlText(string.Empty, TB_CurrentAdvances, TB_AdvancesIncrease, TB_CurrentS0, TB_CurrentS1, TB_Wild);
         SetComboBoxSelectedIndex(0, CB_Filter_Shiny, CB_Filter_Mark, CB_Filter_Aura, CB_Filter_Height);
