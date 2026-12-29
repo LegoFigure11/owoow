@@ -22,6 +22,21 @@ public static class FilterUtil
         return accept;
     }
 
+    public static HashSet<AuraType> GetFilterAuraType(IEnumerable<object> selected)
+    {
+        HashSet<AuraType> accept = [];
+        foreach (var item in selected.Cast<string>())
+        {
+            var aura = item switch
+            {
+                "Brilliant" => AuraType.Brilliant,
+                "None" => AuraType.None,
+                _ => AuraType.Any,
+            };
+            accept.Add(aura);
+        }
+        return accept;
+    }
     public static AuraType GetFilterAuraType(int selected) => selected switch
     {
         1 => AuraType.Brilliant,

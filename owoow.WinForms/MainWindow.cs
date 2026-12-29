@@ -656,7 +656,7 @@ public partial class MainWindow : Form
             MarkRolls = CB_MarkCharm.Checked ? 3 : 1,
 
             TargetShiny = GetFilterShinyType(CBCB_Filter_Shiny.CheckedItems),
-            TargetAura = GetFilterAuraType(CB_Filter_Aura.SelectedIndex),
+            TargetAura = GetFilterAuraType(CBCB_Filter_Aura.CheckedItems),
             TargetMark = GetFilterMarkType(CBCB_Filter_Mark.CheckedItems),
             TargetScale = GetFilterScaleType(CBCB_Filter_Height.CheckedItems),
 
@@ -974,7 +974,7 @@ public partial class MainWindow : Form
             MarkRolls = CB_MarkCharm.Checked ? 3 : 1,
 
             TargetShiny = GetFilterShinyType(CBCB_Filter_Shiny.CheckedItems),
-            TargetAura = GetFilterAuraType(CB_Filter_Aura.SelectedIndex),
+            TargetAura = GetFilterAuraType(CBCB_Filter_Aura.CheckedItems),
             TargetMark = GetFilterMarkType(CBCB_Filter_Mark.CheckedItems),
             TargetScale = GetFilterScaleType(CBCB_Filter_Height.CheckedItems),
 
@@ -1225,7 +1225,7 @@ public partial class MainWindow : Form
                             LeadAbility = (Controls.Find($"CB_{type}_LeadAbility", true).FirstOrDefault()!).GetText(),
 
                             AuraKOs = et is EncounterType.Symbol or EncounterType.Fishing ? int.Parse((Controls.Find($"TB_{type}_KOs", true).FirstOrDefault()!).GetText()) : 0,
-                            TargetAura = et is EncounterType.Symbol or EncounterType.Fishing ? GetFilterAuraType(CB_Filter_Aura.GetSelectedIndex()) : AuraType.Any,
+                            TargetAura = et is EncounterType.Symbol or EncounterType.Fishing ? GetFilterAuraType(CBCB_Filter_Aura.GetCheckedItems()) : [],
 
                             Weather = GetWeatherType((Controls.Find($"CB_{type}_Weather", true).FirstOrDefault()!).GetText()),
 
@@ -2060,7 +2060,7 @@ public partial class MainWindow : Form
         var type = (EncounterType)TC_EncounterType.SelectedIndex;
 
         CBCB_Filter_Shiny.Enabled = true;
-        CB_Filter_Aura.Enabled = true;
+        CBCB_Filter_Aura.Enabled = true;
         CB_ConsiderFlying.Enabled = true;
 
         // ReSharper disable once SwitchStatementMissingSomeEnumCasesNoDefault
@@ -2072,11 +2072,11 @@ public partial class MainWindow : Form
                     var enc = GetCurrentTable().StaticTable.FirstOrDefault(e => e.Value.Species == species);
                     if (species != string.Empty && enc.Value is not null) CBCB_Filter_Shiny.Enabled = !enc.Value.IsShinyLocked;
 
-                    CB_Filter_Aura.Enabled = false;
+                    CBCB_Filter_Aura.Enabled = false;
                     break;
                 }
             case EncounterType.Hidden:
-                CB_Filter_Aura.Enabled = false;
+                CBCB_Filter_Aura.Enabled = false;
                 CB_ConsiderFlying.Checked = false;
                 CB_ConsiderFlying.Enabled = false;
                 break;

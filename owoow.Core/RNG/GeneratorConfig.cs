@@ -8,7 +8,8 @@ public class GeneratorConfig : ITreeConfig
 {
     public string TargetSpecies { get; set; } = string.Empty;
 
-    public AuraType TargetAura { get; set; } = AuraType.Any;
+    public HashSet<AuraType> TargetAura { get; set; } = [];
+    public bool AuraFilterActive => TargetAura.Count > 0;
     public Nature TargetNature { get; set; } = Nature.Random;
     public HashSet<ShinyType> TargetShiny { get; set; } = [];
     public bool ShinyFilterActive => TargetShiny.Count > 0;

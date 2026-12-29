@@ -48,6 +48,7 @@ public class Fishing
             var AuraKOs = config.AuraKOs;
             var TargetAura = config.TargetAura;
 
+            var AuraFilterActive = config.AuraFilterActive;
             var ShinyFilterActive = config.ShinyFilterActive;
             var ScaleFilterActive = config.ScaleFilterActive;
             var MarkFilterActive = config.MarkFilterActive;
@@ -183,7 +184,7 @@ public class Fishing
 
                 // BRILLIANT AURA
                 IsAura = GenerateIsAura(ref rng, AuraThreshold);
-                if (FiltersEnabled && !CheckIsAura(IsAura, TargetAura)) continue;
+                if (FiltersEnabled && AuraFilterActive && !CheckIsAura(IsAura, TargetAura)) continue;
 
                 // SHINY
                 IsShiny = GenerateIsShiny(ref rng, ShinyRolls + (IsAura ? AuraRolls : 0), TSV);

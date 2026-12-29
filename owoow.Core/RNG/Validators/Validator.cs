@@ -1,3 +1,4 @@
+using NLog.Targets;
 using owoow.Core.Enums;
 using owoow.Core.RNG.Generators.Item;
 using PKHeX.Core;
@@ -6,6 +7,16 @@ namespace owoow.Core.RNG.Validators
 {
     public static class Validator
     {
+        public static bool CheckIsAura(bool aura, HashSet<AuraType> targets)
+        {
+            if (targets.Count == 0) return true;
+            foreach (AuraType target in targets)
+            {
+                if (CheckIsAura(aura, target)) return true;
+            }
+            return false;
+        }
+
         public static bool CheckIsAura(bool aura, AuraType target) => target switch
         {
             AuraType.None => !aura,
