@@ -382,12 +382,14 @@ public partial class CheckBoxComboBox : ComboBox, IMessageFilter
             _ when _checked.Count == _clb.Items.Count => $"All selected ({_checked.Count})",
             _ => $"{_checked.Count} selected"
         };
+        var textColor = Enabled ? ForeColor : SystemColors.GrayText;
+
         TextRenderer.DrawText(
             e.Graphics,
             text,
             Font,
             e.Bounds,
-            ForeColor,
+            textColor,
             TextFormatFlags.VerticalCenter | TextFormatFlags.Left | TextFormatFlags.EndEllipsis);
     }
 
