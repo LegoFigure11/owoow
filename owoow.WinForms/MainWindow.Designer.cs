@@ -39,6 +39,7 @@ namespace owoow.WinForms
             B_CopyToFilter = new Button();
             TB_Wild = new TextBox();
             GB_Filters = new GroupBox();
+            CBCB_Filter_Height = new owoow.WinForms.Controls.CheckBoxComboBox();
             CBCB_Filter_Mark = new owoow.WinForms.Controls.CheckBoxComboBox();
             CB_RareEC = new CheckBox();
             CB_PlayTone = new CheckBox();
@@ -420,6 +421,7 @@ namespace owoow.WinForms
             // 
             // GB_Filters
             // 
+            GB_Filters.Controls.Add(CBCB_Filter_Height);
             GB_Filters.Controls.Add(CBCB_Filter_Mark);
             GB_Filters.Controls.Add(CB_RareEC);
             GB_Filters.Controls.Add(CB_PlayTone);
@@ -474,16 +476,27 @@ namespace owoow.WinForms
             GB_Filters.TabIndex = 6;
             GB_Filters.TabStop = false;
             // 
-            // CBCB_Filter_Mark
+            // CBCB_Filter_Height
+            //
+            CBCB_Filter_Height.CheckItems.AddRange(new object[] { "XXXS", "XXS", "XS", "S", "M", "L", "XL", "XXL", "XXXL" });
+            CBCB_Filter_Height.DrawMode = DrawMode.OwnerDrawFixed;
+            CBCB_Filter_Height.DropDownStyle = ComboBoxStyle.DropDownList;
+            CBCB_Filter_Height.FormattingEnabled = true;
+            CBCB_Filter_Height.Location = new Point(54, 276);
+            CBCB_Filter_Height.Name = "CBCB_Filter_Height";
+            CBCB_Filter_Height.Size = new Size(142, 24);
+            CBCB_Filter_Height.TabIndex = 27;
             // 
+            // CBCB_Filter_Mark
+            //
+            CBCB_Filter_Mark.CheckItems.AddRange(new object[] { "No Mark", "Uncommon", "Time", "Weather", "Fishing", "Rare", "Rowdy", "Absent-Minded", "Jittery", "Excited", "Charismatic", "Calmness", "Intense", "Zoned-Out", "Joyful", "Angry", "Smiley", "Teary", "Upbeat", "Peeved", "Intellectual", "Ferocious", "Crafty", "Scowling", "Kindly", "Flustered", "Pumped-Up", "Zero Energy", "Prideful", "Unsure", "Humble", "Thorny", "Vigor", "Slump" });
             CBCB_Filter_Mark.DrawMode = DrawMode.OwnerDrawFixed;
             CBCB_Filter_Mark.DropDownStyle = ComboBoxStyle.DropDownList;
             CBCB_Filter_Mark.FormattingEnabled = true;
             CBCB_Filter_Mark.Location = new Point(54, 197);
             CBCB_Filter_Mark.Name = "CBCB_Filter_Mark";
             CBCB_Filter_Mark.Size = new Size(142, 24);
-            CBCB_Filter_Mark.TabIndex = 48;
-            CBCB_Filter_Mark.CheckItems.AddRange(new object[] { "No Mark", "Uncommon", "Time", "Weather", "Fishing", "Rare", "Rowdy", "Absent-Minded", "Jittery", "Excited", "Charismatic", "Calmness", "Intense", "Zoned-Out", "Joyful", "Angry", "Smiley", "Teary", "Upbeat", "Peeved", "Intellectual", "Ferocious", "Crafty", "Scowling", "Kindly", "Flustered", "Pumped-Up", "Zero Energy", "Prideful", "Unsure", "Humble", "Thorny", "Vigor", "Slump" });
+            CBCB_Filter_Mark.TabIndex = 25;
             // 
             // CB_RareEC
             // 
@@ -3544,5 +3557,6 @@ namespace owoow.WinForms
         internal Button B_ReadEncounter;
         private ToolStripMenuItem TSMI_TreeItem;
         private Controls.CheckBoxComboBox CBCB_Filter_Mark;
+        private Controls.CheckBoxComboBox CBCB_Filter_Height;
     }
 }
