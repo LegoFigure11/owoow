@@ -133,7 +133,11 @@ public partial class MainWindow : Form
 
         SetControlText("0", TB_Seed0, TB_Seed1);
         SetControlText(string.Empty, TB_CurrentAdvances, TB_AdvancesIncrease, TB_CurrentS0, TB_CurrentS1, TB_Wild);
-        SetComboBoxSelectedIndex(0, CB_Filter_Aura);
+
+        MS_SubWindows.Items.Insert(11, new ToolStripSeparator());
+        MS_SubWindows.Items.Insert(10, new ToolStripSeparator());
+        MS_SubWindows.Items.Insert(3, new ToolStripSeparator());
+        MS_SubWindows.Items.Insert(2, new ToolStripSeparator());
 
         TB_Status.Text = "Not Connected.";
         SetAreaOptions();
