@@ -1,4 +1,3 @@
-using NLog.Targets;
 using owoow.Core.Enums;
 using owoow.Core.RNG.Generators.Item;
 using PKHeX.Core;
