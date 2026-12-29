@@ -1515,8 +1515,7 @@ public partial class MainWindow : Form
     {
         if (Encounters.Personal is not null)
         {
-            // Special handling to keep Jangmo-o, Hakamo-o, Kommo-o, and Porygon-Z. Silvally-10+ also need to be filtered out
-            List<string> range = Encounters.GetDexRecOptions();
+            List<string> range = GetDexRecOptions();
 
             CB_DexRec1.Items.Clear();
             CB_DexRec2.Items.Clear();
