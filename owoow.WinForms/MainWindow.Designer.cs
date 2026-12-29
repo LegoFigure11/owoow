@@ -475,8 +475,19 @@ namespace owoow.WinForms
             GB_Filters.TabStop = false;
             // 
             // CBCB_Filter_Height
-            //
-            CBCB_Filter_Height.CheckItems.AddRange(new object[] { "XXXS", "XXS", "XS", "S", "M", "L", "XL", "XXL", "XXXL" });
+            // 
+            CBCB_Filter_Height.CheckItems = new string[]
+    {
+    "XXXS",
+    "XXS",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "XXXL"
+    };
             CBCB_Filter_Height.DrawMode = DrawMode.OwnerDrawFixed;
             CBCB_Filter_Height.DropDownStyle = ComboBoxStyle.DropDownList;
             CBCB_Filter_Height.FormattingEnabled = true;
@@ -486,8 +497,44 @@ namespace owoow.WinForms
             CBCB_Filter_Height.TabIndex = 27;
             // 
             // CBCB_Filter_Mark
-            //
-            CBCB_Filter_Mark.CheckItems.AddRange(new object[] { "No Mark", "Uncommon", "Time", "Weather", "Fishing", "Rare", "Rowdy", "Absent-Minded", "Jittery", "Excited", "Charismatic", "Calmness", "Intense", "Zoned-Out", "Joyful", "Angry", "Smiley", "Teary", "Upbeat", "Peeved", "Intellectual", "Ferocious", "Crafty", "Scowling", "Kindly", "Flustered", "Pumped-Up", "Zero Energy", "Prideful", "Unsure", "Humble", "Thorny", "Vigor", "Slump" });
+            // 
+            CBCB_Filter_Mark.CheckItems = new string[]
+    {
+    "No Mark",
+    "Uncommon",
+    "Time",
+    "Weather",
+    "Fishing",
+    "Rare",
+    "Rowdy",
+    "Absent-Minded",
+    "Jittery",
+    "Excited",
+    "Charismatic",
+    "Calmness",
+    "Intense",
+    "Zoned-Out",
+    "Joyful",
+    "Angry",
+    "Smiley",
+    "Teary",
+    "Upbeat",
+    "Peeved",
+    "Intellectual",
+    "Ferocious",
+    "Crafty",
+    "Scowling",
+    "Kindly",
+    "Flustered",
+    "Pumped-Up",
+    "Zero Energy",
+    "Prideful",
+    "Unsure",
+    "Humble",
+    "Thorny",
+    "Vigor",
+    "Slump"
+    };
             CBCB_Filter_Mark.DrawMode = DrawMode.OwnerDrawFixed;
             CBCB_Filter_Mark.DropDownStyle = ComboBoxStyle.DropDownList;
             CBCB_Filter_Mark.FormattingEnabled = true;

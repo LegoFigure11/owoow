@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System.Data;
 
 namespace owoow.WinForms.Controls;
@@ -129,7 +130,28 @@ public partial class CheckBoxComboBox : ComboBox
 
     }
 
-    public CheckedListBox.ObjectCollection CheckItems => _clb.Items;
+    [Category("Data")]
+    [DefaultValue(null)]
+    [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
+    public string[] CheckItems
+    {
+        get => [.. _clb.Items.Cast<string>()];
+        set
+        {
+            _clb.BeginUpdate();
+            try
+            {
+                _clb.Items.Clear();
+                if (value is { Length: > 0 })
+                    _clb.Items.AddRange(value);
+            }
+            finally
+            {
+                _clb.EndUpdate();
+            }
+        }
+    }
+
     public IEnumerable<object> CheckedItems => _clb.CheckedItems.Cast<object>();
 
     public void SetItemChecked(int index, bool checkedState)
