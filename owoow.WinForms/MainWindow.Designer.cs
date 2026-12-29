@@ -46,7 +46,6 @@ namespace owoow.WinForms
             CB_FocusWindow = new CheckBox();
             CB_EnableFilters = new CheckBox();
             L_Filter_Height = new Label();
-            CB_Filter_Height = new ComboBox();
             L_Filter_Aura = new Label();
             CB_Filter_Aura = new ComboBox();
             L_Filter_Mark = new Label();
@@ -428,7 +427,6 @@ namespace owoow.WinForms
             GB_Filters.Controls.Add(CB_FocusWindow);
             GB_Filters.Controls.Add(CB_EnableFilters);
             GB_Filters.Controls.Add(L_Filter_Height);
-            GB_Filters.Controls.Add(CB_Filter_Height);
             GB_Filters.Controls.Add(L_Filter_Aura);
             GB_Filters.Controls.Add(CB_Filter_Aura);
             GB_Filters.Controls.Add(L_Filter_Mark);
@@ -482,7 +480,7 @@ namespace owoow.WinForms
             CBCB_Filter_Height.DrawMode = DrawMode.OwnerDrawFixed;
             CBCB_Filter_Height.DropDownStyle = ComboBoxStyle.DropDownList;
             CBCB_Filter_Height.FormattingEnabled = true;
-            CBCB_Filter_Height.Location = new Point(54, 276);
+            CBCB_Filter_Height.Location = new Point(54, 250);
             CBCB_Filter_Height.Name = "CBCB_Filter_Height";
             CBCB_Filter_Height.Size = new Size(142, 24);
             CBCB_Filter_Height.TabIndex = 27;
@@ -559,16 +557,6 @@ namespace owoow.WinForms
             L_Filter_Height.TabIndex = 47;
             L_Filter_Height.Text = "Height:";
             L_Filter_Height.Click += L_ResetComboBox;
-            // 
-            // CB_Filter_Height
-            // 
-            CB_Filter_Height.FormattingEnabled = true;
-            CB_Filter_Height.Items.AddRange(new object[] { "Ignore", "XXXS", "XXS", "XS", "S", "M", "L", "XL", "XXL", "XXXL", "XXXS or XXXL" });
-            CB_Filter_Height.Location = new Point(54, 250);
-            CB_Filter_Height.Name = "CB_Filter_Height";
-            CB_Filter_Height.Size = new Size(142, 23);
-            CB_Filter_Height.TabIndex = 27;
-            CB_Filter_Height.Leave += CB_Leave;
             // 
             // L_Filter_Aura
             // 
@@ -3514,7 +3502,6 @@ namespace owoow.WinForms
         private ToolStripMenuItem TSMI_SetAdvances;
         private ToolStripMenuItem TSMI_SpreadFinder;
         public CheckBox CB_RareEC;
-        public ComboBox CB_Filter_Height;
         private ToolStripMenuItem TSMI_MarkAdvance;
         private ToolStripMenuItem TSMI_Profiles;
         public CheckBox CB_ShinyCharm;

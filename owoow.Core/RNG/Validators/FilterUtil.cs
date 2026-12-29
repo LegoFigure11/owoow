@@ -22,6 +22,28 @@ public static class FilterUtil
     };
 
     public static ScaleType GetFilterScaleType(int selected) => (ScaleType)selected;
+    public static HashSet<ScaleType> GetFilterScaleType(IEnumerable<object> selected)
+    {
+        HashSet<ScaleType> accept = [];
+        foreach (var item in selected.Cast<string>())
+        {
+            var height = item switch
+            {
+                "XXXS" => ScaleType.XXXS,
+                "XXS" => ScaleType.XXS,
+                "XS" => ScaleType.XS,
+                "S" => ScaleType.S,
+                "M" => ScaleType.M,
+                "L" => ScaleType.L,
+                "XL" => ScaleType.XL,
+                "XXL" => ScaleType.XXL,
+                "XXXL" => ScaleType.XXXL,
+                _ => ScaleType.Any,
+            };
+            accept.Add(height);
+        }
+        return accept;
+    }
 
     public static HashSet<RibbonIndex> GetFilterMarkType(IEnumerable<object> selected)
     {

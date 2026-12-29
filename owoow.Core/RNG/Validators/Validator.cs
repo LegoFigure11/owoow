@@ -26,6 +26,17 @@ namespace owoow.Core.RNG.Validators
             _ => true,
         };
 
+        public static bool CheckHeight(uint height, HashSet<ScaleType> targets)
+        {
+            if (targets.Count == 0) return true;
+
+            foreach (ScaleType target in targets)
+            {
+                if (CheckHeight(height, target)) return true;
+            }
+            return false;
+        }
+
         public static bool CheckHeight(uint height, ScaleType target) => target switch
         {
             ScaleType.XXXS => height == 0,
