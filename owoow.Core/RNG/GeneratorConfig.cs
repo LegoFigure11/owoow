@@ -12,7 +12,9 @@ public class GeneratorConfig : ITreeConfig
     public Nature TargetNature { get; set; } = Nature.Random;
     public ShinyType TargetShiny { get; set; } = ShinyType.Any;
     public HashSet<RibbonIndex> TargetMark { get; set; } = [RibbonIndex.MAX_COUNT + 1];
+    public bool MarkFilterActive => TargetMark.Count > 0;
     public HashSet<ScaleType> TargetScale { get; set; } = [ScaleType.Any];
+    public bool ScaleFilterActive => TargetScale.Count > 0;
 
     public uint[] TargetMinIVs { get; set; } = [0, 0, 0, 0, 0, 0];
     public uint[] TargetMaxIVs { get; set; } = [31, 31, 31, 31, 31, 31];
