@@ -603,7 +603,7 @@ namespace owoow.WinForms
             L_Filter_Height.Size = new Size(46, 15);
             L_Filter_Height.TabIndex = 47;
             L_Filter_Height.Text = "Height:";
-            L_Filter_Height.Click += L_ResetComboBox;
+            L_Filter_Height.Click += L_ResetCheckBoxComboBox;
             // 
             // L_Filter_Aura
             // 
@@ -633,7 +633,7 @@ namespace owoow.WinForms
             L_Filter_Mark.Size = new Size(37, 15);
             L_Filter_Mark.TabIndex = 43;
             L_Filter_Mark.Text = "Mark:";
-            L_Filter_Mark.Click += L_ResetComboBox;
+            L_Filter_Mark.Click += L_ResetCheckBoxComboBox;
             // 
             // L_Filter_Shiny
             // 

@@ -7,6 +7,7 @@ using owoow.Core.Interfaces;
 using owoow.Core.RNG.Generators.Misc;
 using owoow.Core.RNG.Generators.Overworld;
 using owoow.Core.Structures;
+using owoow.WinForms.Controls;
 using owoow.WinForms.Subforms;
 using PKHeX.Core;
 using PKHeX.Drawing.Misc;
@@ -2216,6 +2217,17 @@ public partial class MainWindow : Form
         if (cb is not null)
         {
             if (cb.Enabled) SetComboBoxSelectedIndex(0, cb);
+        }
+    }
+
+    private void L_ResetCheckBoxComboBox(object sender, EventArgs e)
+    {
+        var name = ((Label)sender).Name;
+        var cbcbName = name.Replace("L_", "CBCB_");
+        var cbcb = (CheckBoxComboBox?)Controls.Find(cbcbName, true).FirstOrDefault();
+        if (cbcb is not null)
+        {
+            if (cbcb.Enabled) cbcb.SetAllItemsChecked(false);
         }
     }
 
