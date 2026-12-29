@@ -48,6 +48,7 @@ public class Static
             var WeatherActive = config.WeatherActive;
             var TargetMark = config.TargetMark;
 
+            var ShinyFilterActive = config.ShinyFilterActive;
             var ScaleFilterActive = config.ScaleFilterActive;
             var MarkFilterActive = config.MarkFilterActive;
 
@@ -150,12 +151,11 @@ public class Static
                 // PID
                 PID = GeneratePID(ref go, IsShiny, TSV);
                 ShinyXOR = Util.GetShinyXOR(PID, TSV);
-                if (FiltersEnabled && !CheckIsShiny(ShinyXOR, TargetShiny) && !IsShinyLocked) continue;
+                if (FiltersEnabled && ShinyFilterActive && !CheckIsShiny(ShinyXOR, TargetShiny) && !IsShinyLocked) continue;
 
                 // IVS
                 (PassIVs, IVs) = GenerateIVs(ref go, GuaranteedIVs, config);
                 if (!PassIVs) continue; // FiltersEnabled check takes place in GenerateIVs
-
 
                 // HEIGHT
                 Height = GenerateHeightWeightScale(ref go);

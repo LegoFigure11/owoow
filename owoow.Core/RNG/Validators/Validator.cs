@@ -17,11 +17,19 @@ namespace owoow.Core.RNG.Validators
 
         public static bool CheckEC(uint ec, bool rare) => !rare || (rare && ec % 100 == 0);
 
+        public static bool CheckIsShiny(uint xor, HashSet<ShinyType> targets)
+        {
+            if (targets.Count == 0) return true;
+            foreach (ShinyType target in targets)
+            {
+                if (CheckIsShiny(xor, target)) return true;
+            }
+            return false;
+        }
         public static bool CheckIsShiny(uint xor, ShinyType target) => target switch
         {
             ShinyType.Square => xor == 0,
             ShinyType.Star => xor > 0 && xor < 16,
-            ShinyType.Either => xor < 16,
             ShinyType.None => xor >= 16,
             _ => true,
         };

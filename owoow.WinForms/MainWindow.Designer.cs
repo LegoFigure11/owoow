@@ -39,6 +39,7 @@ namespace owoow.WinForms
             B_CopyToFilter = new Button();
             TB_Wild = new TextBox();
             GB_Filters = new GroupBox();
+            CBCB_Filter_Shiny = new owoow.WinForms.Controls.CheckBoxComboBox();
             CBCB_Filter_Height = new owoow.WinForms.Controls.CheckBoxComboBox();
             CBCB_Filter_Mark = new owoow.WinForms.Controls.CheckBoxComboBox();
             CB_RareEC = new CheckBox();
@@ -50,7 +51,6 @@ namespace owoow.WinForms
             CB_Filter_Aura = new ComboBox();
             L_Filter_Mark = new Label();
             L_Filter_Shiny = new Label();
-            CB_Filter_Shiny = new ComboBox();
             B_Spe_Max = new Button();
             B_Spe_Min = new Button();
             L_Spe = new Label();
@@ -420,6 +420,7 @@ namespace owoow.WinForms
             // 
             // GB_Filters
             // 
+            GB_Filters.Controls.Add(CBCB_Filter_Shiny);
             GB_Filters.Controls.Add(CBCB_Filter_Height);
             GB_Filters.Controls.Add(CBCB_Filter_Mark);
             GB_Filters.Controls.Add(CB_RareEC);
@@ -431,7 +432,6 @@ namespace owoow.WinForms
             GB_Filters.Controls.Add(CB_Filter_Aura);
             GB_Filters.Controls.Add(L_Filter_Mark);
             GB_Filters.Controls.Add(L_Filter_Shiny);
-            GB_Filters.Controls.Add(CB_Filter_Shiny);
             GB_Filters.Controls.Add(B_Spe_Max);
             GB_Filters.Controls.Add(B_Spe_Min);
             GB_Filters.Controls.Add(L_Spe);
@@ -473,6 +473,22 @@ namespace owoow.WinForms
             GB_Filters.Size = new Size(199, 321);
             GB_Filters.TabIndex = 6;
             GB_Filters.TabStop = false;
+            // 
+            // CBCB_Filter_Shiny
+            // 
+            CBCB_Filter_Shiny.CheckItems = new string[]
+    {
+    "Square",
+    "Star",
+    "Not Shiny"
+    };
+            CBCB_Filter_Shiny.DrawMode = DrawMode.OwnerDrawFixed;
+            CBCB_Filter_Shiny.DropDownStyle = ComboBoxStyle.DropDownList;
+            CBCB_Filter_Shiny.FormattingEnabled = true;
+            CBCB_Filter_Shiny.Location = new Point(54, 170);
+            CBCB_Filter_Shiny.Name = "CBCB_Filter_Shiny";
+            CBCB_Filter_Shiny.Size = new Size(142, 24);
+            CBCB_Filter_Shiny.TabIndex = 48;
             // 
             // CBCB_Filter_Height
             // 
@@ -598,7 +614,7 @@ namespace owoow.WinForms
             // L_Filter_Height
             // 
             L_Filter_Height.AutoSize = true;
-            L_Filter_Height.Location = new Point(2, 253);
+            L_Filter_Height.Location = new Point(2, 254);
             L_Filter_Height.Name = "L_Filter_Height";
             L_Filter_Height.Size = new Size(46, 15);
             L_Filter_Height.TabIndex = 47;
@@ -628,7 +644,7 @@ namespace owoow.WinForms
             // L_Filter_Mark
             // 
             L_Filter_Mark.AutoSize = true;
-            L_Filter_Mark.Location = new Point(11, 200);
+            L_Filter_Mark.Location = new Point(11, 201);
             L_Filter_Mark.Name = "L_Filter_Mark";
             L_Filter_Mark.Size = new Size(37, 15);
             L_Filter_Mark.TabIndex = 43;
@@ -643,17 +659,7 @@ namespace owoow.WinForms
             L_Filter_Shiny.Size = new Size(39, 15);
             L_Filter_Shiny.TabIndex = 41;
             L_Filter_Shiny.Text = "Shiny:";
-            L_Filter_Shiny.Click += L_ResetComboBox;
-            // 
-            // CB_Filter_Shiny
-            // 
-            CB_Filter_Shiny.FormattingEnabled = true;
-            CB_Filter_Shiny.Items.AddRange(new object[] { "Ignore", "Star/Square", "Square Only", "Star Only", "Not Shiny" });
-            CB_Filter_Shiny.Location = new Point(54, 171);
-            CB_Filter_Shiny.Name = "CB_Filter_Shiny";
-            CB_Filter_Shiny.Size = new Size(142, 23);
-            CB_Filter_Shiny.TabIndex = 24;
-            CB_Filter_Shiny.Leave += CB_Leave;
+            L_Filter_Shiny.Click += L_ResetCheckBoxComboBox;
             // 
             // B_Spe_Max
             // 
@@ -3422,7 +3428,6 @@ namespace owoow.WinForms
         private ComboBox CB_Filter_Aura;
         private Label L_Filter_Mark;
         private Label L_Filter_Shiny;
-        private ComboBox CB_Filter_Shiny;
         private CheckBox CB_EnableFilters;
         private DataGridView DGV_Results;
         private BindingSource ResultsSource;
@@ -3592,5 +3597,6 @@ namespace owoow.WinForms
         private ToolStripMenuItem TSMI_TreeItem;
         private Controls.CheckBoxComboBox CBCB_Filter_Mark;
         private Controls.CheckBoxComboBox CBCB_Filter_Height;
+        private Controls.CheckBoxComboBox CBCB_Filter_Shiny;
     }
 }

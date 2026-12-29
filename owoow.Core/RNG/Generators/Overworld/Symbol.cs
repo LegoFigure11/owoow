@@ -47,6 +47,7 @@ public class Symbol
             var AuraKOs = config.AuraKOs;
             var TargetAura = config.TargetAura;
 
+            var ShinyFilterActive = config.ShinyFilterActive;
             var ScaleFilterActive = config.ScaleFilterActive;
             var MarkFilterActive = config.MarkFilterActive;
 
@@ -223,7 +224,7 @@ public class Symbol
                 // PID
                 PID = GeneratePID(ref go, IsShiny, TSV);
                 ShinyXOR = Util.GetShinyXOR(PID, TSV);
-                if (FiltersEnabled && !CheckIsShiny(ShinyXOR, TargetShiny)) continue;
+                if (FiltersEnabled && ShinyFilterActive && !CheckIsShiny(ShinyXOR, TargetShiny)) continue;
 
                 // IVS
                 (PassIVs, IVs) = GenerateIVs(ref go, AuraIVs, config);

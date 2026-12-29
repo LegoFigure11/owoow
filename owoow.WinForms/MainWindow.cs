@@ -128,11 +128,12 @@ public partial class MainWindow : Form
             CBCB_Filter_Mark.AddPreset(preset.Key, preset.Value);
         }
 
+        CBCB_Filter_Shiny.AddPreset("Any Shiny", ["Square", "Star"]);
         CBCB_Filter_Height.AddPreset("XXXS or XXXL", ["XXXS", "XXXL"]);
 
         SetControlText("0", TB_Seed0, TB_Seed1);
         SetControlText(string.Empty, TB_CurrentAdvances, TB_AdvancesIncrease, TB_CurrentS0, TB_CurrentS1, TB_Wild);
-        SetComboBoxSelectedIndex(0, CB_Filter_Shiny, CB_Filter_Aura);
+        SetComboBoxSelectedIndex(0, CB_Filter_Aura);
 
         TB_Status.Text = "Not Connected.";
         SetAreaOptions();
@@ -654,7 +655,7 @@ public partial class MainWindow : Form
             ShinyRolls = CB_ShinyCharm.Checked ? 3 : 1,
             MarkRolls = CB_MarkCharm.Checked ? 3 : 1,
 
-            TargetShiny = GetFilterShinyType(CB_Filter_Shiny.SelectedIndex),
+            TargetShiny = GetFilterShinyType(CBCB_Filter_Shiny.CheckedItems),
             TargetAura = GetFilterAuraType(CB_Filter_Aura.SelectedIndex),
             TargetMark = GetFilterMarkType(CBCB_Filter_Mark.CheckedItems),
             TargetScale = GetFilterScaleType(CBCB_Filter_Height.CheckedItems),
@@ -766,7 +767,7 @@ public partial class MainWindow : Form
 
             MaxStep = CB_Hidden_MaxStep.SelectedIndex,
 
-            TargetShiny = GetFilterShinyType(CB_Filter_Shiny.SelectedIndex),
+            TargetShiny = GetFilterShinyType(CBCB_Filter_Shiny.CheckedItems),
             TargetMark = GetFilterMarkType(CBCB_Filter_Mark.CheckedItems),
             TargetScale = GetFilterScaleType(CBCB_Filter_Height.CheckedItems),
 
@@ -873,7 +874,7 @@ public partial class MainWindow : Form
             ShinyRolls = CB_ShinyCharm.Checked ? 3 : 1,
             MarkRolls = CB_MarkCharm.Checked ? 3 : 1,
 
-            TargetShiny = GetFilterShinyType(CB_Filter_Shiny.SelectedIndex),
+            TargetShiny = GetFilterShinyType(CBCB_Filter_Shiny.CheckedItems),
             TargetMark = GetFilterMarkType(CBCB_Filter_Mark.CheckedItems),
             TargetScale = GetFilterScaleType(CBCB_Filter_Height.CheckedItems),
 
@@ -972,7 +973,7 @@ public partial class MainWindow : Form
             ShinyRolls = CB_ShinyCharm.Checked ? 3 : 1,
             MarkRolls = CB_MarkCharm.Checked ? 3 : 1,
 
-            TargetShiny = GetFilterShinyType(CB_Filter_Shiny.SelectedIndex),
+            TargetShiny = GetFilterShinyType(CBCB_Filter_Shiny.CheckedItems),
             TargetAura = GetFilterAuraType(CB_Filter_Aura.SelectedIndex),
             TargetMark = GetFilterMarkType(CBCB_Filter_Mark.CheckedItems),
             TargetScale = GetFilterScaleType(CBCB_Filter_Height.CheckedItems),
@@ -1090,7 +1091,7 @@ public partial class MainWindow : Form
 
             MaxStep = et is EncounterType.Hidden ? CB_Hidden_MaxStep.SelectedIndex : 0,
 
-            TargetShiny = GetFilterShinyType(CB_Filter_Shiny.SelectedIndex),
+            TargetShiny = GetFilterShinyType(CBCB_Filter_Shiny.CheckedItems),
             TargetMark = GetFilterMarkType(CBCB_Filter_Mark.CheckedItems),
             TargetScale = GetFilterScaleType(CBCB_Filter_Height.CheckedItems),
 
@@ -1233,7 +1234,7 @@ public partial class MainWindow : Form
 
                             MaxStep = et is EncounterType.Hidden ? CB_Hidden_MaxStep.GetSelectedIndex() : 0,
 
-                            TargetShiny = GetFilterShinyType(CB_Filter_Shiny.GetSelectedIndex()),
+                            TargetShiny = GetFilterShinyType(CBCB_Filter_Shiny.GetCheckedItems()),
                             TargetMark = GetFilterMarkType(CBCB_Filter_Mark.GetCheckedItems()),
                             TargetScale = GetFilterScaleType(CBCB_Filter_Height.GetCheckedItems()),
 
@@ -2058,7 +2059,7 @@ public partial class MainWindow : Form
     {
         var type = (EncounterType)TC_EncounterType.SelectedIndex;
 
-        CB_Filter_Shiny.Enabled = true;
+        CBCB_Filter_Shiny.Enabled = true;
         CB_Filter_Aura.Enabled = true;
         CB_ConsiderFlying.Enabled = true;
 
@@ -2069,7 +2070,7 @@ public partial class MainWindow : Form
                 {
                     var species = ((ComboBox)sender).Text;
                     var enc = GetCurrentTable().StaticTable.FirstOrDefault(e => e.Value.Species == species);
-                    if (species != string.Empty && enc.Value is not null) CB_Filter_Shiny.Enabled = !enc.Value.IsShinyLocked;
+                    if (species != string.Empty && enc.Value is not null) CBCB_Filter_Shiny.Enabled = !enc.Value.IsShinyLocked;
 
                     CB_Filter_Aura.Enabled = false;
                     break;
@@ -2443,7 +2444,7 @@ public partial class MainWindow : Form
         {
             row.DefaultCellStyle.SelectionBackColor = DefaultBackBlue;
             if (result.Shiny is "Square") row.DefaultCellStyle.BackColor = Color.LightCyan;
-            else if (result.Shiny is "Star") row.DefaultCellStyle.BackColor = Color.Aqua;
+            else if (result.Shiny.StartsWith("Star")) row.DefaultCellStyle.BackColor = Color.Aqua;
             else if (result.Step == 1) row.DefaultCellStyle.BackColor = Color.Honeydew;
             else if (result.Brilliant == 'Y') row.DefaultCellStyle.BackColor = Color.PapayaWhip;
             else row.DefaultCellStyle.BackColor = row.Index % 2 == 0 ? Color.White : Color.WhiteSmoke;

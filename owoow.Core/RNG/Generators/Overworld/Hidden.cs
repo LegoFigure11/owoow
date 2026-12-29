@@ -48,6 +48,7 @@ public class Hidden
             var WeatherActive = config.WeatherActive;
             var TargetMark = config.TargetMark;
 
+            var ShinyFilterActive = config.ShinyFilterActive;
             var ScaleFilterActive = config.ScaleFilterActive;
             var MarkFilterActive = config.MarkFilterActive;
 
@@ -226,7 +227,7 @@ public class Hidden
                 // PID
                 PID = GeneratePID(ref go, IsShiny, TSV);
                 ShinyXOR = Util.GetShinyXOR(PID, TSV);
-                if (FiltersEnabled && !CheckIsShiny(ShinyXOR, TargetShiny)) continue;
+                if (FiltersEnabled && ShinyFilterActive && !CheckIsShiny(ShinyXOR, TargetShiny)) continue;
 
                 // IVS
                 (PassIVs, IVs) = GenerateIVs(ref go, 0, config);

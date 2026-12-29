@@ -5,14 +5,22 @@ namespace owoow.Core.RNG;
 
 public static class FilterUtil
 {
-    public static ShinyType GetFilterShinyType(int selected) => selected switch
+    public static HashSet<ShinyType> GetFilterShinyType(IEnumerable<object> selected)
     {
-        1 => ShinyType.Either,
-        2 => ShinyType.Square,
-        3 => ShinyType.Star,
-        4 => ShinyType.None,
-        _ => ShinyType.Any,
-    };
+        HashSet<ShinyType> accept = [];
+        foreach (var item in selected.Cast<string>())
+        {
+            var shiny = item switch
+            {
+                "Star" => ShinyType.Star,
+                "Square" => ShinyType.Square,
+                "Not Shiny" => ShinyType.None,
+                _ => ShinyType.Any,
+            };
+            accept.Add(shiny);
+        }
+        return accept;
+    }
 
     public static AuraType GetFilterAuraType(int selected) => selected switch
     {

@@ -10,10 +10,11 @@ public class GeneratorConfig : ITreeConfig
 
     public AuraType TargetAura { get; set; } = AuraType.Any;
     public Nature TargetNature { get; set; } = Nature.Random;
-    public ShinyType TargetShiny { get; set; } = ShinyType.Any;
-    public HashSet<RibbonIndex> TargetMark { get; set; } = [RibbonIndex.MAX_COUNT + 1];
+    public HashSet<ShinyType> TargetShiny { get; set; } = [];
+    public bool ShinyFilterActive => TargetShiny.Count > 0;
+    public HashSet<RibbonIndex> TargetMark { get; set; } = [];
     public bool MarkFilterActive => TargetMark.Count > 0;
-    public HashSet<ScaleType> TargetScale { get; set; } = [ScaleType.Any];
+    public HashSet<ScaleType> TargetScale { get; set; } = [];
     public bool ScaleFilterActive => TargetScale.Count > 0;
 
     public uint[] TargetMinIVs { get; set; } = [0, 0, 0, 0, 0, 0];
