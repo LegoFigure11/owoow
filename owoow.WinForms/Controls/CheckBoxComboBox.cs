@@ -3,18 +3,24 @@ using System.Data;
 
 namespace owoow.WinForms.Controls;
 
-public partial class CheckBoxComboBox : ComboBox
+public partial class CheckBoxComboBox : ComboBox, IMessageFilter
 {
     private const int WM_LBUTTONDOWN = 0x0201;
     private const int WM_LBUTTONDBLCLK = 0x0203;
+    private const int WM_RBUTTONDOWN = 0x0204;
+    private const int WM_MBUTTONDOWN = 0x0207;
+    private const int WM_NCLBUTTONDOWN = 0x00A1;
+    private const int WM_NCRBUTTONDOWN = 0x00A4;
 
     private readonly CheckedListBox _clb;
-    private readonly ToolStripDropDown _drop;
+    private readonly FocusAwareToolStripDropDown _drop;
     private readonly ToolStripControlHost _host;
     private readonly ToolStripControlHost _headerHost;
     private readonly ToolStrip _headerStrip;
-    private readonly ToolStripDropDownButton _presetsButton;
+    private readonly ToolStripButton _presetsButton;
+    private readonly FocusAwareContextMenuStrip _presetsMenu;
 
+    private Form? _ownerForm;
     private DateTime _lastClosedTime = DateTime.MinValue;
 
     public event ItemCheckEventHandler? ItemCheckHandler;
@@ -36,14 +42,14 @@ public partial class CheckBoxComboBox : ComboBox
             BeginInvoke(new Action(UpdateDisplayText));
         };
 
-        _host = new ToolStripControlHost(_clb)
+        _host = new(_clb)
         {
             Margin = Padding.Empty,
             Padding = Padding.Empty,
             AutoSize = false
         };
 
-        _drop = new ToolStripDropDown
+        _drop = new()
         {
             Padding = Padding.Empty,
             BackColor = SystemColors.ControlLight
@@ -72,7 +78,7 @@ public partial class CheckBoxComboBox : ComboBox
             }
         };
 
-        _headerStrip = new ClickThroughToolStrip
+        _headerStrip = new()
         {
             GripStyle = ToolStripGripStyle.Hidden,
             BackColor = SystemColors.ControlLight,
@@ -80,14 +86,14 @@ public partial class CheckBoxComboBox : ComboBox
             AutoSize = false,
         };
 
-        var selectAllBtn = new ToolStripButton("All")
+        ToolStripButton selectAllBtn = new("All")
         {
             DisplayStyle = ToolStripItemDisplayStyle.Text,
             ForeColor = SystemColors.HotTrack
         };
         selectAllBtn.Click += (s, e) => SetAllItemsChecked(true);
 
-        var clearBtn = new ToolStripButton("None")
+        ToolStripButton clearBtn = new("None")
         {
             DisplayStyle = ToolStripItemDisplayStyle.Text,
             ForeColor = SystemColors.HotTrack
@@ -96,18 +102,58 @@ public partial class CheckBoxComboBox : ComboBox
 
         var presetSeparator = new ToolStripSeparator { Visible = false };
 
-        _presetsButton = new ToolStripDropDownButton("More")
+        _presetsMenu = new(_drop);
+
+        _presetsButton = new("More ▾")
         {
             DisplayStyle = ToolStripItemDisplayStyle.Text,
             ForeColor = SystemColors.HotTrack,
             Visible = false
         };
 
-        _presetsButton.DropDownOpening += (s, e) => _drop.AutoClose = false;
-        _presetsButton.DropDownClosed += (s, e) =>
+        _presetsButton.Click += (s, e) =>
         {
-            _drop.AutoClose = true;
-            _drop.Focus();
+            if (_presetsMenu.Visible)
+            {
+                _presetsMenu.Close();
+                return;
+            }
+
+            var btnBounds = _presetsButton.Bounds;
+            var screenPt = _headerStrip.PointToScreen(new Point(btnBounds.Left, btnBounds.Bottom));
+            _presetsMenu.Show(screenPt);
+        };
+
+        _presetsMenu.Closed += (s, e) =>
+        {
+            if (_drop.Visible)
+            {
+                BeginInvoke(new Action(() =>
+                {
+                    if (_drop.Visible)
+                        _clb.Focus();
+                }));
+            }
+        };
+
+        _drop.Closing += (s, e) =>
+        {
+            if (e.CloseReason is ToolStripDropDownCloseReason.AppClicked or ToolStripDropDownCloseReason.AppFocusChange)
+            {
+                var cursor = Cursor.Position;
+                if (_drop.Bounds.Contains(cursor) || (_presetsMenu.Visible && _presetsMenu.Bounds.Contains(cursor)))
+                {
+                    e.Cancel = true;
+                }
+            }
+        };
+
+        _headerStrip.ItemClicked += (s, e) =>
+        {
+            if (_drop.Visible && e.ClickedItem != _presetsButton)
+            {
+                _clb.Focus();
+            }
         };
 
         _headerStrip.Items.Add(selectAllBtn);
@@ -126,8 +172,42 @@ public partial class CheckBoxComboBox : ComboBox
 
         _drop.Items.Add(_headerHost);
         _drop.Items.Add(_host);
-        _drop.Closed += (s, e) => _lastClosedTime = DateTime.Now;
 
+        _drop.Opened += (s, e) =>
+        {
+            Application.AddMessageFilter(this);
+            AttachOwnerForm();
+        };
+
+        _drop.Closed += (s, e) =>
+        {
+            Application.RemoveMessageFilter(this);
+            DetachOwnerForm();
+            if (_presetsMenu.Visible)
+                _presetsMenu.Close();
+            _lastClosedTime = DateTime.Now;
+        };
+    }
+
+    private void AttachOwnerForm()
+    {
+        DetachOwnerForm();
+        _ownerForm = FindForm();
+        _ownerForm?.Deactivate += OwnerForm_Deactivate;
+    }
+
+    private void DetachOwnerForm()
+    {
+        _ownerForm?.Deactivate -= OwnerForm_Deactivate;
+        _ownerForm = null;
+    }
+
+    private void OwnerForm_Deactivate(object? sender, EventArgs e)
+    {
+        if (_drop.Visible && Form.ActiveForm != _ownerForm)
+        {
+            _drop.Close();
+        }
     }
 
     [Category("Data")]
@@ -151,6 +231,8 @@ public partial class CheckBoxComboBox : ComboBox
             }
         }
     }
+
+    private bool ShouldSerializeCheckItems() => _clb.Items.Count > 0;
 
     public IEnumerable<object> CheckedItems => _clb.CheckedItems.Cast<object>();
 
@@ -184,7 +266,7 @@ public partial class CheckBoxComboBox : ComboBox
         var menuItem = new ToolStripMenuItem(label);
         menuItem.Click += (s, e) => SelectOnly(targetSet);
 
-        _presetsButton.DropDownItems.Add(menuItem);
+        _presetsMenu.Items.Add(menuItem);
 
         _presetsButton.Visible = true;
         int sepIndex = _headerStrip.Items.IndexOf(_presetsButton) - 1;
@@ -214,9 +296,31 @@ public partial class CheckBoxComboBox : ComboBox
         }
     }
 
+    public bool PreFilterMessage(ref Message m)
+    {
+        if (!_drop.Visible)
+            return false;
+
+        if (m.Msg is WM_LBUTTONDOWN or WM_RBUTTONDOWN or WM_MBUTTONDOWN
+            or WM_NCLBUTTONDOWN or WM_NCRBUTTONDOWN)
+        {
+            var cursor = Cursor.Position;
+
+            bool inDrop = _drop.Bounds.Contains(cursor);
+            bool inMenu = _presetsMenu.Visible && _presetsMenu.Bounds.Contains(cursor);
+            bool inCombo = RectangleToScreen(ClientRectangle).Contains(cursor);
+
+            if (!inDrop && !inMenu && !inCombo)
+            {
+                _drop.Close();
+            }
+        }
+
+        return false;
+    }
+
     protected override void WndProc(ref Message m)
     {
-        // Intercept click before the native empty ComboBox popup can open and flash
         if (m.Msg == WM_LBUTTONDOWN || m.Msg == WM_LBUTTONDBLCLK)
         {
             Focus();
@@ -253,6 +357,7 @@ public partial class CheckBoxComboBox : ComboBox
         _host.Size = size;
 
         _drop.Show(this, 0, Height);
+        _clb.Focus();
     }
 
     protected override bool ProcessCmdKey(ref Message msg, Keys keyData)

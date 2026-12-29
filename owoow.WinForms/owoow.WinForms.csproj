@@ -50,6 +50,10 @@
     <Folder Include="deps\" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Update="Controls\FocusAwareToolStopDropDown.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="Controls\FocusAwareContextMenuStrip.cs" />
     <Compile Update="Subforms\TreeItem.cs">
       <SubType>Form</SubType>
     </Compile>
