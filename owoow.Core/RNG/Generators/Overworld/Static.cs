@@ -48,6 +48,10 @@ public class Static
             var WeatherActive = config.WeatherActive;
             var TargetMark = config.TargetMark;
 
+            var ShinyFilterActive = config.ShinyFilterActive;
+            var ScaleFilterActive = config.ScaleFilterActive;
+            var MarkFilterActive = config.MarkFilterActive;
+
             var IsShinyLocked = Encounter.IsShinyLocked;
             var EncGender = Encounter.Gender;
             var IsGenderLocked = Encounter.IsGenderLocked;
@@ -147,20 +151,19 @@ public class Static
                 // PID
                 PID = GeneratePID(ref go, IsShiny, TSV);
                 ShinyXOR = Util.GetShinyXOR(PID, TSV);
-                if (FiltersEnabled && !CheckIsShiny(ShinyXOR, TargetShiny) && !IsShinyLocked) continue;
+                if (FiltersEnabled && ShinyFilterActive && !CheckIsShiny(ShinyXOR, TargetShiny) && !IsShinyLocked) continue;
 
                 // IVS
                 (PassIVs, IVs) = GenerateIVs(ref go, GuaranteedIVs, config);
                 if (!PassIVs) continue; // FiltersEnabled check takes place in GenerateIVs
 
-
                 // HEIGHT
                 Height = GenerateHeightWeightScale(ref go);
-                if (FiltersEnabled && !CheckHeight(Height, TargetScale)) continue;
+                if (FiltersEnabled && ScaleFilterActive && !CheckHeight(Height, TargetScale)) continue;
 
                 // MARK
                 Mark = GenerateMark(ref rng, MarkRolls, WeatherActive);
-                if (FiltersEnabled && !CheckMark(Mark, TargetMark)) continue;
+                if (FiltersEnabled && MarkFilterActive && !CheckMark(Mark, TargetMark)) continue;
 
                 // Matches, keep!
                 var f = new OverworldFrame()

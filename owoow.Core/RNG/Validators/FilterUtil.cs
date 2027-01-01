@@ -5,15 +5,38 @@ namespace owoow.Core.RNG;
 
 public static class FilterUtil
 {
-    public static ShinyType GetFilterShinyType(int selected) => selected switch
+    public static HashSet<ShinyType> GetFilterShinyType(IEnumerable<object> selected)
     {
-        1 => ShinyType.Either,
-        2 => ShinyType.Square,
-        3 => ShinyType.Star,
-        4 => ShinyType.None,
-        _ => ShinyType.Any,
-    };
+        HashSet<ShinyType> accept = [];
+        foreach (var item in selected.Cast<string>())
+        {
+            var shiny = item switch
+            {
+                "Star" => ShinyType.Star,
+                "Square" => ShinyType.Square,
+                "Not Shiny" => ShinyType.None,
+                _ => ShinyType.Any,
+            };
+            accept.Add(shiny);
+        }
+        return accept;
+    }
 
+    public static HashSet<AuraType> GetFilterAuraType(IEnumerable<object> selected)
+    {
+        HashSet<AuraType> accept = [];
+        foreach (var item in selected.Cast<string>())
+        {
+            var aura = item switch
+            {
+                "Brilliant" => AuraType.Brilliant,
+                "None" => AuraType.None,
+                _ => AuraType.Any,
+            };
+            accept.Add(aura);
+        }
+        return accept;
+    }
     public static AuraType GetFilterAuraType(int selected) => selected switch
     {
         1 => AuraType.Brilliant,
@@ -22,49 +45,76 @@ public static class FilterUtil
     };
 
     public static ScaleType GetFilterScaleType(int selected) => (ScaleType)selected;
-
-    public static RibbonIndex GetFilterMarkType(int selected) => selected switch
+    public static HashSet<ScaleType> GetFilterScaleType(IEnumerable<object> selected)
     {
-        1 => RibbonIndex.MAX_COUNT, // None
-        2 => RibbonIndex.MAX_COUNT + 2, // Any
-        3 => RibbonIndex.MAX_COUNT + 3, // Personality
-        4 => RibbonIndex.MAX_COUNT + 4, // Personality/Rare
-        5 => RibbonIndex.MAX_COUNT + 5, // Any except Uncommon
-        6 => RibbonIndex.MarkUncommon,
-        7 => RibbonIndex.MarkLunchtime, // Time
-        8 => RibbonIndex.MarkCloudy, // Weather
-        9 => RibbonIndex.MarkFishing,
-        10 => RibbonIndex.MarkRare,
-        11 => RibbonIndex.MarkRowdy,
-        12 => RibbonIndex.MarkAbsentMinded,
-        13 => RibbonIndex.MarkJittery,
-        14 => RibbonIndex.MarkExcited,
-        15 => RibbonIndex.MarkCharismatic,
-        16 => RibbonIndex.MarkCalmness,
-        17 => RibbonIndex.MarkIntense,
-        18 => RibbonIndex.MarkZonedOut,
-        19 => RibbonIndex.MarkJoyful,
-        20 => RibbonIndex.MarkAngry,
-        21 => RibbonIndex.MarkSmiley,
-        22 => RibbonIndex.MarkTeary,
-        23 => RibbonIndex.MarkUpbeat,
-        24 => RibbonIndex.MarkPeeved,
-        25 => RibbonIndex.MarkIntellectual,
-        26 => RibbonIndex.MarkFerocious,
-        27 => RibbonIndex.MarkCrafty,
-        28 => RibbonIndex.MarkScowling,
-        29 => RibbonIndex.MarkKindly,
-        30 => RibbonIndex.MarkFlustered,
-        31 => RibbonIndex.MarkPumpedUp,
-        32 => RibbonIndex.MarkZeroEnergy,
-        33 => RibbonIndex.MarkPrideful,
-        34 => RibbonIndex.MarkUnsure,
-        35 => RibbonIndex.MarkHumble,
-        36 => RibbonIndex.MarkThorny,
-        37 => RibbonIndex.MarkVigor,
-        38 => RibbonIndex.MarkSlump,
-        _ => RibbonIndex.MAX_COUNT + 1, // Ignore
-    };
+        HashSet<ScaleType> accept = [];
+        foreach (var item in selected.Cast<string>())
+        {
+            var height = item switch
+            {
+                "XXXS" => ScaleType.XXXS,
+                "XXS" => ScaleType.XXS,
+                "XS" => ScaleType.XS,
+                "S" => ScaleType.S,
+                "M" => ScaleType.M,
+                "L" => ScaleType.L,
+                "XL" => ScaleType.XL,
+                "XXL" => ScaleType.XXL,
+                "XXXL" => ScaleType.XXXL,
+                _ => ScaleType.Any,
+            };
+            accept.Add(height);
+        }
+        return accept;
+    }
+
+    public static HashSet<RibbonIndex> GetFilterMarkType(IEnumerable<object> selected)
+    {
+        HashSet<RibbonIndex> accept = [];
+        foreach (var item in selected.Cast<string>())
+        {
+            var rib = item switch
+            {
+                "No Mark" => RibbonIndex.MAX_COUNT,
+                "Uncommon" => RibbonIndex.MarkUncommon,
+                "Time" => RibbonIndex.MarkLunchtime,
+                "Weather" => RibbonIndex.MarkCloudy,
+                "Fishing" => RibbonIndex.MarkFishing,
+                "Rare" => RibbonIndex.MarkRare,
+                "Rowdy" => RibbonIndex.MarkRowdy,
+                "Absent-Minded" => RibbonIndex.MarkAbsentMinded,
+                "Jittery" => RibbonIndex.MarkJittery,
+                "Excited" => RibbonIndex.MarkExcited,
+                "Charismatic" => RibbonIndex.MarkCharismatic,
+                "Calmness" => RibbonIndex.MarkCalmness,
+                "Intense" => RibbonIndex.MarkIntense,
+                "Zoned-Out" => RibbonIndex.MarkZonedOut,
+                "Joyful" => RibbonIndex.MarkJoyful,
+                "Angry" => RibbonIndex.MarkAngry,
+                "Smiley" => RibbonIndex.MarkSmiley,
+                "Teary" => RibbonIndex.MarkTeary,
+                "Upbeat" => RibbonIndex.MarkUpbeat,
+                "Peeved" => RibbonIndex.MarkPeeved,
+                "Intellectual" => RibbonIndex.MarkIntellectual,
+                "Ferocious" => RibbonIndex.MarkFerocious,
+                "Crafty" => RibbonIndex.MarkCrafty,
+                "Scowling" => RibbonIndex.MarkScowling,
+                "Kindly" => RibbonIndex.MarkKindly,
+                "Flustered" => RibbonIndex.MarkFlustered,
+                "Pumped-Up" => RibbonIndex.MarkPumpedUp,
+                "Zero Energy" => RibbonIndex.MarkZeroEnergy,
+                "Prideful" => RibbonIndex.MarkPrideful,
+                "Unsure" => RibbonIndex.MarkUnsure,
+                "Humble" => RibbonIndex.MarkHumble,
+                "Thorny" => RibbonIndex.MarkThorny,
+                "Vigor" => RibbonIndex.MarkVigor,
+                "Slump" => RibbonIndex.MarkSlump,
+                _ => RibbonIndex.MAX_COUNT + 1,
+            };
+            accept.Add(rib);
+        }
+        return accept;
+    }
 
     public static string GetRibbonTitle(RibbonIndex rib) => rib switch
     {

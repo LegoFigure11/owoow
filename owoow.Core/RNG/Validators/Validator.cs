@@ -6,6 +6,16 @@ namespace owoow.Core.RNG.Validators
 {
     public static class Validator
     {
+        public static bool CheckIsAura(bool aura, HashSet<AuraType> targets)
+        {
+            if (targets.Count == 0) return true;
+            foreach (AuraType target in targets)
+            {
+                if (CheckIsAura(aura, target)) return true;
+            }
+            return false;
+        }
+
         public static bool CheckIsAura(bool aura, AuraType target) => target switch
         {
             AuraType.None => !aura,
@@ -17,14 +27,33 @@ namespace owoow.Core.RNG.Validators
 
         public static bool CheckEC(uint ec, bool rare) => !rare || (rare && ec % 100 == 0);
 
+        public static bool CheckIsShiny(uint xor, HashSet<ShinyType> targets)
+        {
+            if (targets.Count == 0) return true;
+            foreach (ShinyType target in targets)
+            {
+                if (CheckIsShiny(xor, target)) return true;
+            }
+            return false;
+        }
         public static bool CheckIsShiny(uint xor, ShinyType target) => target switch
         {
             ShinyType.Square => xor == 0,
             ShinyType.Star => xor > 0 && xor < 16,
-            ShinyType.Either => xor < 16,
             ShinyType.None => xor >= 16,
             _ => true,
         };
+
+        public static bool CheckHeight(uint height, HashSet<ScaleType> targets)
+        {
+            if (targets.Count == 0) return true;
+
+            foreach (ScaleType target in targets)
+            {
+                if (CheckHeight(height, target)) return true;
+            }
+            return false;
+        }
 
         public static bool CheckHeight(uint height, ScaleType target) => target switch
         {
@@ -41,16 +70,11 @@ namespace owoow.Core.RNG.Validators
             _ => true,
         };
 
-        public static bool CheckMark(RibbonIndex mark, RibbonIndex target) => target switch
+        public static bool CheckMark(RibbonIndex mark, HashSet<RibbonIndex> target)
         {
-            RibbonIndex.MAX_COUNT + 1 => true, // Ignore
-            RibbonIndex.MAX_COUNT + 2 => mark < RibbonIndex.MAX_COUNT, // Any Mark
-            RibbonIndex.MAX_COUNT + 3 => mark >= RibbonIndex.MarkRowdy && mark <= RibbonIndex.MarkSlump, // Personality
-            RibbonIndex.MAX_COUNT + 4 => (mark >= RibbonIndex.MarkRowdy && mark <= RibbonIndex.MarkSlump) || mark == RibbonIndex.MarkRare, // Personality or Rare
-            RibbonIndex.MAX_COUNT + 5 => mark < RibbonIndex.MAX_COUNT && mark != RibbonIndex.MarkUncommon, // Any except Uncommon
-            RibbonIndex.MAX_COUNT => mark == RibbonIndex.MAX_COUNT, // None
-            _ => mark == target,
-        };
+            if (target.Count == 0 || target.Contains(RibbonIndex.MAX_COUNT + 1)) return true; // Ignore
+            return target.Contains(mark);
+        }
 
         public static bool CheckLotoIDResult(LotoIDTargetType result, LotoIDTargetType target) => target == result || target == LotoIDTargetType.Any;
 

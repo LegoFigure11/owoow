@@ -7,6 +7,7 @@ using owoow.Core.Interfaces;
 using owoow.Core.RNG.Generators.Misc;
 using owoow.Core.RNG.Generators.Overworld;
 using owoow.Core.Structures;
+using owoow.WinForms.Controls;
 using owoow.WinForms.Subforms;
 using PKHeX.Core;
 using PKHeX.Drawing.Misc;
@@ -122,9 +123,21 @@ public partial class MainWindow : Form
         CB_PlayTone.Checked = Config.PlayTone;
         CB_FocusWindow.Checked = Config.FocusWindow;
 
+        foreach (var preset in Config.CustomMarkFilterPresets)
+        {
+            CBCB_Filter_Mark.AddPreset(preset.Key, preset.Value);
+        }
+
+        CBCB_Filter_Shiny.AddPreset("Any Shiny", ["Square", "Star"]);
+        CBCB_Filter_Height.AddPreset("XXXS or XXXL", ["XXXS", "XXXL"]);
+
         SetControlText("0", TB_Seed0, TB_Seed1);
         SetControlText(string.Empty, TB_CurrentAdvances, TB_AdvancesIncrease, TB_CurrentS0, TB_CurrentS1, TB_Wild);
-        SetComboBoxSelectedIndex(0, CB_Filter_Shiny, CB_Filter_Mark, CB_Filter_Aura, CB_Filter_Height);
+
+        MS_SubWindows.Items.Insert(11, new ToolStripSeparator());
+        MS_SubWindows.Items.Insert(10, new ToolStripSeparator());
+        MS_SubWindows.Items.Insert(3, new ToolStripSeparator());
+        MS_SubWindows.Items.Insert(2, new ToolStripSeparator());
 
         TB_Status.Text = "Not Connected.";
         SetAreaOptions();
@@ -646,10 +659,10 @@ public partial class MainWindow : Form
             ShinyRolls = CB_ShinyCharm.Checked ? 3 : 1,
             MarkRolls = CB_MarkCharm.Checked ? 3 : 1,
 
-            TargetShiny = GetFilterShinyType(CB_Filter_Shiny.SelectedIndex),
-            TargetAura = GetFilterAuraType(CB_Filter_Aura.SelectedIndex),
-            TargetMark = GetFilterMarkType(CB_Filter_Mark.SelectedIndex),
-            TargetScale = GetFilterScaleType(CB_Filter_Height.SelectedIndex),
+            TargetShiny = GetFilterShinyType(CBCB_Filter_Shiny.CheckedItems),
+            TargetAura = GetFilterAuraType(CBCB_Filter_Aura.CheckedItems),
+            TargetMark = GetFilterMarkType(CBCB_Filter_Mark.CheckedItems),
+            TargetScale = GetFilterScaleType(CBCB_Filter_Height.CheckedItems),
 
             TargetMinIVs = [(uint)NUD_HP_Min.Value, (uint)NUD_Atk_Min.Value, (uint)NUD_Def_Min.Value, (uint)NUD_SpA_Min.Value, (uint)NUD_SpD_Min.Value, (uint)NUD_Spe_Min.Value],
             TargetMaxIVs = [(uint)NUD_HP_Max.Value, (uint)NUD_Atk_Max.Value, (uint)NUD_Def_Max.Value, (uint)NUD_SpA_Max.Value, (uint)NUD_SpD_Max.Value, (uint)NUD_Spe_Max.Value],
@@ -758,9 +771,9 @@ public partial class MainWindow : Form
 
             MaxStep = CB_Hidden_MaxStep.SelectedIndex,
 
-            TargetShiny = GetFilterShinyType(CB_Filter_Shiny.SelectedIndex),
-            TargetMark = GetFilterMarkType(CB_Filter_Mark.SelectedIndex),
-            TargetScale = GetFilterScaleType(CB_Filter_Height.SelectedIndex),
+            TargetShiny = GetFilterShinyType(CBCB_Filter_Shiny.CheckedItems),
+            TargetMark = GetFilterMarkType(CBCB_Filter_Mark.CheckedItems),
+            TargetScale = GetFilterScaleType(CBCB_Filter_Height.CheckedItems),
 
             TargetMinIVs = [(uint)NUD_HP_Min.Value, (uint)NUD_Atk_Min.Value, (uint)NUD_Def_Min.Value, (uint)NUD_SpA_Min.Value, (uint)NUD_SpD_Min.Value, (uint)NUD_Spe_Min.Value],
             TargetMaxIVs = [(uint)NUD_HP_Max.Value, (uint)NUD_Atk_Max.Value, (uint)NUD_Def_Max.Value, (uint)NUD_SpA_Max.Value, (uint)NUD_SpD_Max.Value, (uint)NUD_Spe_Max.Value],
@@ -865,9 +878,9 @@ public partial class MainWindow : Form
             ShinyRolls = CB_ShinyCharm.Checked ? 3 : 1,
             MarkRolls = CB_MarkCharm.Checked ? 3 : 1,
 
-            TargetShiny = GetFilterShinyType(CB_Filter_Shiny.SelectedIndex),
-            TargetMark = GetFilterMarkType(CB_Filter_Mark.SelectedIndex),
-            TargetScale = GetFilterScaleType(CB_Filter_Height.SelectedIndex),
+            TargetShiny = GetFilterShinyType(CBCB_Filter_Shiny.CheckedItems),
+            TargetMark = GetFilterMarkType(CBCB_Filter_Mark.CheckedItems),
+            TargetScale = GetFilterScaleType(CBCB_Filter_Height.CheckedItems),
 
             TargetMinIVs = [(uint)NUD_HP_Min.Value, (uint)NUD_Atk_Min.Value, (uint)NUD_Def_Min.Value, (uint)NUD_SpA_Min.Value, (uint)NUD_SpD_Min.Value, (uint)NUD_Spe_Min.Value],
             TargetMaxIVs = [(uint)NUD_HP_Max.Value, (uint)NUD_Atk_Max.Value, (uint)NUD_Def_Max.Value, (uint)NUD_SpA_Max.Value, (uint)NUD_SpD_Max.Value, (uint)NUD_Spe_Max.Value],
@@ -964,10 +977,10 @@ public partial class MainWindow : Form
             ShinyRolls = CB_ShinyCharm.Checked ? 3 : 1,
             MarkRolls = CB_MarkCharm.Checked ? 3 : 1,
 
-            TargetShiny = GetFilterShinyType(CB_Filter_Shiny.SelectedIndex),
-            TargetAura = GetFilterAuraType(CB_Filter_Aura.SelectedIndex),
-            TargetMark = GetFilterMarkType(CB_Filter_Mark.SelectedIndex),
-            TargetScale = GetFilterScaleType(CB_Filter_Height.SelectedIndex),
+            TargetShiny = GetFilterShinyType(CBCB_Filter_Shiny.CheckedItems),
+            TargetAura = GetFilterAuraType(CBCB_Filter_Aura.CheckedItems),
+            TargetMark = GetFilterMarkType(CBCB_Filter_Mark.CheckedItems),
+            TargetScale = GetFilterScaleType(CBCB_Filter_Height.CheckedItems),
 
             TargetMinIVs = [(uint)NUD_HP_Min.Value, (uint)NUD_Atk_Min.Value, (uint)NUD_Def_Min.Value, (uint)NUD_SpA_Min.Value, (uint)NUD_SpD_Min.Value, (uint)NUD_Spe_Min.Value],
             TargetMaxIVs = [(uint)NUD_HP_Max.Value, (uint)NUD_Atk_Max.Value, (uint)NUD_Def_Max.Value, (uint)NUD_SpA_Max.Value, (uint)NUD_SpD_Max.Value, (uint)NUD_Spe_Max.Value],
@@ -1082,9 +1095,9 @@ public partial class MainWindow : Form
 
             MaxStep = et is EncounterType.Hidden ? CB_Hidden_MaxStep.SelectedIndex : 0,
 
-            TargetShiny = GetFilterShinyType(CB_Filter_Shiny.SelectedIndex),
-            TargetMark = GetFilterMarkType(CB_Filter_Mark.SelectedIndex),
-            TargetScale = GetFilterScaleType(CB_Filter_Height.SelectedIndex),
+            TargetShiny = GetFilterShinyType(CBCB_Filter_Shiny.CheckedItems),
+            TargetMark = GetFilterMarkType(CBCB_Filter_Mark.CheckedItems),
+            TargetScale = GetFilterScaleType(CBCB_Filter_Height.CheckedItems),
 
             TargetMinIVs = [(uint)NUD_HP_Min.Value, (uint)NUD_Atk_Min.Value, (uint)NUD_Def_Min.Value, (uint)NUD_SpA_Min.Value, (uint)NUD_SpD_Min.Value, (uint)NUD_Spe_Min.Value],
             TargetMaxIVs = [(uint)NUD_HP_Max.Value, (uint)NUD_Atk_Max.Value, (uint)NUD_Def_Max.Value, (uint)NUD_SpA_Max.Value, (uint)NUD_SpD_Max.Value, (uint)NUD_Spe_Max.Value],
@@ -1216,7 +1229,7 @@ public partial class MainWindow : Form
                             LeadAbility = (Controls.Find($"CB_{type}_LeadAbility", true).FirstOrDefault()!).GetText(),
 
                             AuraKOs = et is EncounterType.Symbol or EncounterType.Fishing ? int.Parse((Controls.Find($"TB_{type}_KOs", true).FirstOrDefault()!).GetText()) : 0,
-                            TargetAura = et is EncounterType.Symbol or EncounterType.Fishing ? GetFilterAuraType(CB_Filter_Aura.GetSelectedIndex()) : AuraType.Any,
+                            TargetAura = et is EncounterType.Symbol or EncounterType.Fishing ? GetFilterAuraType(CBCB_Filter_Aura.GetCheckedItems()) : [],
 
                             Weather = GetWeatherType((Controls.Find($"CB_{type}_Weather", true).FirstOrDefault()!).GetText()),
 
@@ -1225,9 +1238,9 @@ public partial class MainWindow : Form
 
                             MaxStep = et is EncounterType.Hidden ? CB_Hidden_MaxStep.GetSelectedIndex() : 0,
 
-                            TargetShiny = GetFilterShinyType(CB_Filter_Shiny.GetSelectedIndex()),
-                            TargetMark = GetFilterMarkType(CB_Filter_Mark.GetSelectedIndex()),
-                            TargetScale = GetFilterScaleType(CB_Filter_Height.GetSelectedIndex()),
+                            TargetShiny = GetFilterShinyType(CBCB_Filter_Shiny.GetCheckedItems()),
+                            TargetMark = GetFilterMarkType(CBCB_Filter_Mark.GetCheckedItems()),
+                            TargetScale = GetFilterScaleType(CBCB_Filter_Height.GetCheckedItems()),
 
                             TargetMinIVs = [NUD_HP_Min.GetValue(), NUD_Atk_Min.GetValue(), NUD_Def_Min.GetValue(), NUD_SpA_Min.GetValue(), NUD_SpD_Min.GetValue(), NUD_Spe_Min.GetValue()],
                             TargetMaxIVs = [NUD_HP_Max.GetValue(), NUD_Atk_Max.GetValue(), NUD_Def_Max.GetValue(), NUD_SpA_Max.GetValue(), NUD_SpD_Max.GetValue(), NUD_Spe_Max.GetValue()],
@@ -2050,8 +2063,8 @@ public partial class MainWindow : Form
     {
         var type = (EncounterType)TC_EncounterType.SelectedIndex;
 
-        CB_Filter_Shiny.Enabled = true;
-        CB_Filter_Aura.Enabled = true;
+        CBCB_Filter_Shiny.Enabled = true;
+        CBCB_Filter_Aura.Enabled = true;
         CB_ConsiderFlying.Enabled = true;
 
         // ReSharper disable once SwitchStatementMissingSomeEnumCasesNoDefault
@@ -2061,13 +2074,13 @@ public partial class MainWindow : Form
                 {
                     var species = ((ComboBox)sender).Text;
                     var enc = GetCurrentTable().StaticTable.FirstOrDefault(e => e.Value.Species == species);
-                    if (species != string.Empty && enc.Value is not null) CB_Filter_Shiny.Enabled = !enc.Value.IsShinyLocked;
+                    if (species != string.Empty && enc.Value is not null) CBCB_Filter_Shiny.Enabled = !enc.Value.IsShinyLocked;
 
-                    CB_Filter_Aura.Enabled = false;
+                    CBCB_Filter_Aura.Enabled = false;
                     break;
                 }
             case EncounterType.Hidden:
-                CB_Filter_Aura.Enabled = false;
+                CBCB_Filter_Aura.Enabled = false;
                 CB_ConsiderFlying.Checked = false;
                 CB_ConsiderFlying.Enabled = false;
                 break;
@@ -2209,6 +2222,17 @@ public partial class MainWindow : Form
         if (cb is not null)
         {
             if (cb.Enabled) SetComboBoxSelectedIndex(0, cb);
+        }
+    }
+
+    private void L_ResetCheckBoxComboBox(object sender, EventArgs e)
+    {
+        var name = ((Label)sender).Name;
+        var cbcbName = name.Replace("L_", "CBCB_");
+        var cbcb = (CheckBoxComboBox?)Controls.Find(cbcbName, true).FirstOrDefault();
+        if (cbcb is not null)
+        {
+            if (cbcb.Enabled) cbcb.SetAllItemsChecked(false);
         }
     }
 
@@ -2424,7 +2448,7 @@ public partial class MainWindow : Form
         {
             row.DefaultCellStyle.SelectionBackColor = DefaultBackBlue;
             if (result.Shiny is "Square") row.DefaultCellStyle.BackColor = Color.LightCyan;
-            else if (result.Shiny is "Star") row.DefaultCellStyle.BackColor = Color.Aqua;
+            else if (result.Shiny.StartsWith("Star")) row.DefaultCellStyle.BackColor = Color.Aqua;
             else if (result.Step == 1) row.DefaultCellStyle.BackColor = Color.Honeydew;
             else if (result.Brilliant == 'Y') row.DefaultCellStyle.BackColor = Color.PapayaWhip;
             else row.DefaultCellStyle.BackColor = row.Index % 2 == 0 ? Color.White : Color.WhiteSmoke;

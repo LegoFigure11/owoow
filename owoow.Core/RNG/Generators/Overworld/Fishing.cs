@@ -48,6 +48,11 @@ public class Fishing
             var AuraKOs = config.AuraKOs;
             var TargetAura = config.TargetAura;
 
+            var AuraFilterActive = config.AuraFilterActive;
+            var ShinyFilterActive = config.ShinyFilterActive;
+            var ScaleFilterActive = config.ScaleFilterActive;
+            var MarkFilterActive = config.MarkFilterActive;
+
             var IsDexRecActive = config.IsDexRecActive;
             var DexRecSlots = config.DexRecSlots;
 
@@ -179,7 +184,7 @@ public class Fishing
 
                 // BRILLIANT AURA
                 IsAura = GenerateIsAura(ref rng, AuraThreshold);
-                if (FiltersEnabled && !CheckIsAura(IsAura, TargetAura)) continue;
+                if (FiltersEnabled && AuraFilterActive && !CheckIsAura(IsAura, TargetAura)) continue;
 
                 // SHINY
                 IsShiny = GenerateIsShiny(ref rng, ShinyRolls + (IsAura ? AuraRolls : 0), TSV);
@@ -217,7 +222,7 @@ public class Fishing
                 // PID
                 PID = GeneratePID(ref go, IsShiny, TSV);
                 ShinyXOR = Util.GetShinyXOR(PID, TSV);
-                if (FiltersEnabled && !CheckIsShiny(ShinyXOR, TargetShiny)) continue;
+                if (FiltersEnabled && ShinyFilterActive && !CheckIsShiny(ShinyXOR, TargetShiny)) continue;
 
                 // IVS
                 (PassIVs, IVs) = GenerateIVs(ref go, AuraIVs, config);
@@ -225,11 +230,11 @@ public class Fishing
 
                 // HEIGHT
                 Height = GenerateHeightWeightScale(ref go);
-                if (FiltersEnabled && !CheckHeight(Height, TargetScale)) continue;
+                if (FiltersEnabled && ScaleFilterActive && !CheckHeight(Height, TargetScale)) continue;
 
                 // MARK
                 Mark = GenerateMark(ref rng, MarkRolls, WeatherActive, true);
-                if (FiltersEnabled && !CheckMark(Mark, TargetMark)) continue;
+                if (FiltersEnabled && MarkFilterActive && !CheckMark(Mark, TargetMark)) continue;
 
                 // Matches, keep!
                 var f = new OverworldFrame()

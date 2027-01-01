@@ -26,7 +26,7 @@ public partial class SpreadFinder : Form
 
         Core.RNG.GeneratorConfig config = new()
         {
-            TargetScale = GetFilterScaleType(CB_Filter_Height.SelectedIndex),
+            TargetScale = [GetFilterScaleType(CB_Filter_Height.SelectedIndex)],
 
             TargetMinIVs = [(uint)NUD_HP_Min.Value, (uint)NUD_Atk_Min.Value, (uint)NUD_Def_Min.Value, (uint)NUD_SpA_Min.Value, (uint)NUD_SpD_Min.Value, (uint)NUD_Spe_Min.Value],
             TargetMaxIVs = [(uint)NUD_HP_Max.Value, (uint)NUD_Atk_Max.Value, (uint)NUD_Def_Max.Value, (uint)NUD_SpA_Max.Value, (uint)NUD_SpD_Max.Value, (uint)NUD_Spe_Max.Value],
@@ -191,7 +191,7 @@ public partial class SpreadFinder : Form
     {
 
         MainWindow.SetCheckBoxCheckedState(MainWindow.CB_RareEC.Checked, CB_RareEC);
-        MainWindow.SetComboBoxSelectedIndex(MainWindow.CB_Filter_Height.SelectedIndex, CB_Filter_Height);
+        MainWindow.SetComboBoxSelectedIndex(0, CB_Filter_Height);
         MainWindow.SetComboBoxSelectedIndex(4, CB_Tasks);
 
         MessageBox.Show("Searches made with this tool may take several minutes up to multiple hours depending on your device and cause high CPU load and temperatures. Proceed at your own risk.");

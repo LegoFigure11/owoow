@@ -48,6 +48,10 @@ public class Hidden
             var WeatherActive = config.WeatherActive;
             var TargetMark = config.TargetMark;
 
+            var ShinyFilterActive = config.ShinyFilterActive;
+            var ScaleFilterActive = config.ScaleFilterActive;
+            var MarkFilterActive = config.MarkFilterActive;
+
             var IsDexRecActive = config.IsDexRecActive;
             var DexRecSlots = config.DexRecSlots;
 
@@ -223,7 +227,7 @@ public class Hidden
                 // PID
                 PID = GeneratePID(ref go, IsShiny, TSV);
                 ShinyXOR = Util.GetShinyXOR(PID, TSV);
-                if (FiltersEnabled && !CheckIsShiny(ShinyXOR, TargetShiny)) continue;
+                if (FiltersEnabled && ShinyFilterActive && !CheckIsShiny(ShinyXOR, TargetShiny)) continue;
 
                 // IVS
                 (PassIVs, IVs) = GenerateIVs(ref go, 0, config);
@@ -231,11 +235,11 @@ public class Hidden
 
                 // HEIGHT
                 Height = GenerateHeightWeightScale(ref go);
-                if (FiltersEnabled && !CheckHeight(Height, TargetScale)) continue;
+                if (FiltersEnabled && ScaleFilterActive && !CheckHeight(Height, TargetScale)) continue;
 
                 // MARK
                 Mark = GenerateMark(ref rng, MarkRolls, WeatherActive);
-                if (FiltersEnabled && !CheckMark(Mark, TargetMark)) continue;
+                if (FiltersEnabled && MarkFilterActive && !CheckMark(Mark, TargetMark)) continue;
 
                 // Matches, keep!
                 var f = new OverworldFrame()

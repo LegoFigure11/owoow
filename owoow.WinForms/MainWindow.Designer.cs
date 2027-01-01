@@ -39,18 +39,18 @@ namespace owoow.WinForms
             B_CopyToFilter = new Button();
             TB_Wild = new TextBox();
             GB_Filters = new GroupBox();
+            CBCB_Filter_Aura = new owoow.WinForms.Controls.CheckBoxComboBox();
+            CBCB_Filter_Shiny = new owoow.WinForms.Controls.CheckBoxComboBox();
+            CBCB_Filter_Height = new owoow.WinForms.Controls.CheckBoxComboBox();
+            CBCB_Filter_Mark = new owoow.WinForms.Controls.CheckBoxComboBox();
             CB_RareEC = new CheckBox();
             CB_PlayTone = new CheckBox();
             CB_FocusWindow = new CheckBox();
             CB_EnableFilters = new CheckBox();
             L_Filter_Height = new Label();
-            CB_Filter_Height = new ComboBox();
             L_Filter_Aura = new Label();
-            CB_Filter_Aura = new ComboBox();
             L_Filter_Mark = new Label();
-            CB_Filter_Mark = new ComboBox();
             L_Filter_Shiny = new Label();
-            CB_Filter_Shiny = new ComboBox();
             B_Spe_Max = new Button();
             B_Spe_Min = new Button();
             L_Spe = new Label();
@@ -420,18 +420,18 @@ namespace owoow.WinForms
             // 
             // GB_Filters
             // 
+            GB_Filters.Controls.Add(CBCB_Filter_Aura);
+            GB_Filters.Controls.Add(CBCB_Filter_Shiny);
+            GB_Filters.Controls.Add(CBCB_Filter_Height);
+            GB_Filters.Controls.Add(CBCB_Filter_Mark);
             GB_Filters.Controls.Add(CB_RareEC);
             GB_Filters.Controls.Add(CB_PlayTone);
             GB_Filters.Controls.Add(CB_FocusWindow);
             GB_Filters.Controls.Add(CB_EnableFilters);
             GB_Filters.Controls.Add(L_Filter_Height);
-            GB_Filters.Controls.Add(CB_Filter_Height);
             GB_Filters.Controls.Add(L_Filter_Aura);
-            GB_Filters.Controls.Add(CB_Filter_Aura);
             GB_Filters.Controls.Add(L_Filter_Mark);
-            GB_Filters.Controls.Add(CB_Filter_Mark);
             GB_Filters.Controls.Add(L_Filter_Shiny);
-            GB_Filters.Controls.Add(CB_Filter_Shiny);
             GB_Filters.Controls.Add(B_Spe_Max);
             GB_Filters.Controls.Add(B_Spe_Min);
             GB_Filters.Controls.Add(L_Spe);
@@ -474,11 +474,111 @@ namespace owoow.WinForms
             GB_Filters.TabIndex = 6;
             GB_Filters.TabStop = false;
             // 
+            // CBCB_Filter_Aura
+            // 
+            CBCB_Filter_Aura.CheckItems = new string[]
+    {
+    "Brilliant",
+    "None"
+    };
+            CBCB_Filter_Aura.DrawMode = DrawMode.OwnerDrawFixed;
+            CBCB_Filter_Aura.DropDownStyle = ComboBoxStyle.DropDownList;
+            CBCB_Filter_Aura.FormattingEnabled = true;
+            CBCB_Filter_Aura.Location = new Point(54, 222);
+            CBCB_Filter_Aura.Name = "CBCB_Filter_Aura";
+            CBCB_Filter_Aura.Size = new Size(142, 24);
+            CBCB_Filter_Aura.TabIndex = 49;
+            // 
+            // CBCB_Filter_Shiny
+            // 
+            CBCB_Filter_Shiny.CheckItems = new string[]
+    {
+    "Square",
+    "Star",
+    "Not Shiny"
+    };
+            CBCB_Filter_Shiny.DrawMode = DrawMode.OwnerDrawFixed;
+            CBCB_Filter_Shiny.DropDownStyle = ComboBoxStyle.DropDownList;
+            CBCB_Filter_Shiny.FormattingEnabled = true;
+            CBCB_Filter_Shiny.Location = new Point(54, 170);
+            CBCB_Filter_Shiny.Name = "CBCB_Filter_Shiny";
+            CBCB_Filter_Shiny.Size = new Size(142, 24);
+            CBCB_Filter_Shiny.TabIndex = 48;
+            // 
+            // CBCB_Filter_Height
+            // 
+            CBCB_Filter_Height.CheckItems = new string[]
+    {
+    "XXXS",
+    "XXS",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "XXXL"
+    };
+            CBCB_Filter_Height.DrawMode = DrawMode.OwnerDrawFixed;
+            CBCB_Filter_Height.DropDownStyle = ComboBoxStyle.DropDownList;
+            CBCB_Filter_Height.FormattingEnabled = true;
+            CBCB_Filter_Height.Location = new Point(54, 248);
+            CBCB_Filter_Height.Name = "CBCB_Filter_Height";
+            CBCB_Filter_Height.Size = new Size(142, 24);
+            CBCB_Filter_Height.TabIndex = 27;
+            // 
+            // CBCB_Filter_Mark
+            // 
+            CBCB_Filter_Mark.CheckItems = new string[]
+    {
+    "No Mark",
+    "Uncommon",
+    "Time",
+    "Weather",
+    "Fishing",
+    "Rare",
+    "Rowdy",
+    "Absent-Minded",
+    "Jittery",
+    "Excited",
+    "Charismatic",
+    "Calmness",
+    "Intense",
+    "Zoned-Out",
+    "Joyful",
+    "Angry",
+    "Smiley",
+    "Teary",
+    "Upbeat",
+    "Peeved",
+    "Intellectual",
+    "Ferocious",
+    "Crafty",
+    "Scowling",
+    "Kindly",
+    "Flustered",
+    "Pumped-Up",
+    "Zero Energy",
+    "Prideful",
+    "Unsure",
+    "Humble",
+    "Thorny",
+    "Vigor",
+    "Slump"
+    };
+            CBCB_Filter_Mark.DrawMode = DrawMode.OwnerDrawFixed;
+            CBCB_Filter_Mark.DropDownStyle = ComboBoxStyle.DropDownList;
+            CBCB_Filter_Mark.FormattingEnabled = true;
+            CBCB_Filter_Mark.Location = new Point(54, 196);
+            CBCB_Filter_Mark.Name = "CBCB_Filter_Mark";
+            CBCB_Filter_Mark.Size = new Size(142, 24);
+            CBCB_Filter_Mark.TabIndex = 25;
+            // 
             // CB_RareEC
             // 
             CB_RareEC.AutoSize = true;
             CB_RareEC.CheckAlign = ContentAlignment.MiddleRight;
-            CB_RareEC.Location = new Point(12, 275);
+            CB_RareEC.Location = new Point(12, 276);
             CB_RareEC.Name = "CB_RareEC";
             CB_RareEC.Size = new Size(71, 19);
             CB_RareEC.TabIndex = 28;
@@ -490,7 +590,7 @@ namespace owoow.WinForms
             // 
             CB_PlayTone.AutoSize = true;
             CB_PlayTone.CheckAlign = ContentAlignment.MiddleRight;
-            CB_PlayTone.Location = new Point(2, 296);
+            CB_PlayTone.Location = new Point(2, 297);
             CB_PlayTone.Name = "CB_PlayTone";
             CB_PlayTone.Size = new Size(81, 19);
             CB_PlayTone.TabIndex = 30;
@@ -503,7 +603,7 @@ namespace owoow.WinForms
             // 
             CB_FocusWindow.AutoSize = true;
             CB_FocusWindow.CheckAlign = ContentAlignment.MiddleRight;
-            CB_FocusWindow.Location = new Point(85, 296);
+            CB_FocusWindow.Location = new Point(85, 297);
             CB_FocusWindow.Name = "CB_FocusWindow";
             CB_FocusWindow.Size = new Size(109, 19);
             CB_FocusWindow.TabIndex = 31;
@@ -518,7 +618,7 @@ namespace owoow.WinForms
             CB_EnableFilters.CheckAlign = ContentAlignment.MiddleRight;
             CB_EnableFilters.Checked = true;
             CB_EnableFilters.CheckState = CheckState.Checked;
-            CB_EnableFilters.Location = new Point(87, 275);
+            CB_EnableFilters.Location = new Point(87, 276);
             CB_EnableFilters.Name = "CB_EnableFilters";
             CB_EnableFilters.Size = new Size(107, 19);
             CB_EnableFilters.TabIndex = 29;
@@ -534,17 +634,7 @@ namespace owoow.WinForms
             L_Filter_Height.Size = new Size(46, 15);
             L_Filter_Height.TabIndex = 47;
             L_Filter_Height.Text = "Height:";
-            L_Filter_Height.Click += L_ResetComboBox;
-            // 
-            // CB_Filter_Height
-            // 
-            CB_Filter_Height.FormattingEnabled = true;
-            CB_Filter_Height.Items.AddRange(new object[] { "Ignore", "XXXS", "XXS", "XS", "S", "M", "L", "XL", "XXL", "XXXL", "XXXS or XXXL" });
-            CB_Filter_Height.Location = new Point(54, 249);
-            CB_Filter_Height.Name = "CB_Filter_Height";
-            CB_Filter_Height.Size = new Size(142, 23);
-            CB_Filter_Height.TabIndex = 27;
-            CB_Filter_Height.Leave += CB_Leave;
+            L_Filter_Height.Click += L_ResetCheckBoxComboBox;
             // 
             // L_Filter_Aura
             // 
@@ -554,17 +644,7 @@ namespace owoow.WinForms
             L_Filter_Aura.Size = new Size(35, 15);
             L_Filter_Aura.TabIndex = 45;
             L_Filter_Aura.Text = "Aura:";
-            L_Filter_Aura.Click += L_ResetComboBox;
-            // 
-            // CB_Filter_Aura
-            // 
-            CB_Filter_Aura.FormattingEnabled = true;
-            CB_Filter_Aura.Items.AddRange(new object[] { "Ignore", "Brilliant", "None" });
-            CB_Filter_Aura.Location = new Point(54, 223);
-            CB_Filter_Aura.Name = "CB_Filter_Aura";
-            CB_Filter_Aura.Size = new Size(142, 23);
-            CB_Filter_Aura.TabIndex = 26;
-            CB_Filter_Aura.Leave += CB_Leave;
+            L_Filter_Aura.Click += L_ResetCheckBoxComboBox;
             // 
             // L_Filter_Mark
             // 
@@ -574,17 +654,7 @@ namespace owoow.WinForms
             L_Filter_Mark.Size = new Size(37, 15);
             L_Filter_Mark.TabIndex = 43;
             L_Filter_Mark.Text = "Mark:";
-            L_Filter_Mark.Click += L_ResetComboBox;
-            // 
-            // CB_Filter_Mark
-            // 
-            CB_Filter_Mark.FormattingEnabled = true;
-            CB_Filter_Mark.Items.AddRange(new object[] { "Ignore", "None", "Any Mark", "Any Personality", "Personality/Rare", "Any (No Uncommon)", "Uncommon", "Time", "Weather", "Fishing", "Rare", "Rowdy", "Absent-Minded", "Jittery", "Excited", "Charismatic", "Calmness", "Intense", "Zoned-Out", "Joyful", "Angry", "Smiley", "Teary", "Upbeat", "Peeved", "Intellectual", "Ferocious", "Crafty", "Scowling", "Kindly", "Flustered", "Pumped-Up", "Zero Energy", "Prideful", "Unsure", "Humble", "Thorny", "Vigor", "Slump" });
-            CB_Filter_Mark.Location = new Point(54, 197);
-            CB_Filter_Mark.Name = "CB_Filter_Mark";
-            CB_Filter_Mark.Size = new Size(142, 23);
-            CB_Filter_Mark.TabIndex = 25;
-            CB_Filter_Mark.Leave += CB_Leave;
+            L_Filter_Mark.Click += L_ResetCheckBoxComboBox;
             // 
             // L_Filter_Shiny
             // 
@@ -594,17 +664,7 @@ namespace owoow.WinForms
             L_Filter_Shiny.Size = new Size(39, 15);
             L_Filter_Shiny.TabIndex = 41;
             L_Filter_Shiny.Text = "Shiny:";
-            L_Filter_Shiny.Click += L_ResetComboBox;
-            // 
-            // CB_Filter_Shiny
-            // 
-            CB_Filter_Shiny.FormattingEnabled = true;
-            CB_Filter_Shiny.Items.AddRange(new object[] { "Ignore", "Star/Square", "Square Only", "Star Only", "Not Shiny" });
-            CB_Filter_Shiny.Location = new Point(54, 171);
-            CB_Filter_Shiny.Name = "CB_Filter_Shiny";
-            CB_Filter_Shiny.Size = new Size(142, 23);
-            CB_Filter_Shiny.TabIndex = 24;
-            CB_Filter_Shiny.Leave += CB_Leave;
+            L_Filter_Shiny.Click += L_ResetCheckBoxComboBox;
             // 
             // B_Spe_Max
             // 
@@ -3370,11 +3430,8 @@ namespace owoow.WinForms
         private PictureBox PB_PokemonSprite;
         private Label L_Filter_Height;
         private Label L_Filter_Aura;
-        private ComboBox CB_Filter_Aura;
         private Label L_Filter_Mark;
-        private ComboBox CB_Filter_Mark;
         private Label L_Filter_Shiny;
-        private ComboBox CB_Filter_Shiny;
         private CheckBox CB_EnableFilters;
         private DataGridView DGV_Results;
         private BindingSource ResultsSource;
@@ -3501,7 +3558,6 @@ namespace owoow.WinForms
         private ToolStripMenuItem TSMI_SetAdvances;
         private ToolStripMenuItem TSMI_SpreadFinder;
         public CheckBox CB_RareEC;
-        public ComboBox CB_Filter_Height;
         private ToolStripMenuItem TSMI_MarkAdvance;
         private ToolStripMenuItem TSMI_Profiles;
         public CheckBox CB_ShinyCharm;
@@ -3543,5 +3599,9 @@ namespace owoow.WinForms
         private ToolStripMenuItem TSMI_VideoFeed;
         internal Button B_ReadEncounter;
         private ToolStripMenuItem TSMI_TreeItem;
+        private Controls.CheckBoxComboBox CBCB_Filter_Mark;
+        private Controls.CheckBoxComboBox CBCB_Filter_Height;
+        private Controls.CheckBoxComboBox CBCB_Filter_Shiny;
+        private Controls.CheckBoxComboBox CBCB_Filter_Aura;
     }
 }
